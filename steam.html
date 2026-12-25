@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1114">
+  <meta name="description" content="Visão geral do projeto de ETL, análise exploratória e dashboard do catálogo Steam.">
+  <link rel="icon" type="image/svg+xml" href="assets/data-science.svg">
+  <title>Steam — exploração de dados | Leonardo Lins</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0b1114;
+      --surface: #111a1d;
+      --surface-raised: #172326;
+      --theme-cursor: url("assets/atom-cursor.svg") 7 7, auto;
+      --text: #f1f7f6;
+      --muted: #a9bdc1;
+      --line: #26383c;
+      --accent: #18b6a4;
+      --accent-light: #71e6d3;
+      --accent-dark: #0f7f75;
+      --accent-strong: #28c6b2;
+      --accent-rgb: 24 182 164;
+      --accent-light-rgb: 113 230 211;
+      --accent-dark-rgb: 15 127 117;
+      --accent-wash-rgb: 18 89 81;
+      --accent-deep: #0e4b47;
+      --button-text: #062b2a;
+      --button-start: #71e6d3;
+      --button-end: #18b6a4;
+      --button-hover-end: #35cbb6;
+      --width: 1040px;
+      --sans: "Segoe UI", Arial, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    :root[data-theme="blue"] {
+      --background: #0b0e16; --surface: #111522; --surface-raised: #171e2e; --line: #283149;
+      --accent: #2563eb; --accent-light: #67e8f9; --accent-dark: #1d4ed8; --accent-strong: #3b82f6;
+      --accent-rgb: 37 99 235; --accent-light-rgb: 103 232 249; --accent-dark-rgb: 29 78 216;
+      --accent-wash-rgb: 25 55 130; --accent-deep: #132d68;
+      --button-text: #fff; --button-start: #1d4ed8; --button-end: #2563eb; --button-hover-end: #1e40af;
+    }
+    :root[data-theme="violet"] {
+      --background: #0e0b13; --surface: #15111c; --surface-raised: #1e1828; --line: #33283f;
+      --accent: #8b5cf6; --accent-light: #c4b5fd; --accent-dark: #6d28d9; --accent-strong: #a78bfa;
+      --accent-rgb: 139 92 246; --accent-light-rgb: 196 181 253; --accent-dark-rgb: 109 40 217;
+      --accent-wash-rgb: 66 40 110; --accent-deep: #33205b;
+      --button-text: #fff; --button-start: #6d28d9; --button-end: #7c3aed; --button-hover-end: #6d28d9;
+    }
+    :root[data-theme="emerald"] {
+      --background: #0b110e; --surface: #111a15; --surface-raised: #17231d; --line: #28382e;
+      --accent: #10b981; --accent-light: #a3e635; --accent-dark: #047857; --accent-strong: #34d399;
+      --accent-rgb: 16 185 129; --accent-light-rgb: 163 230 53; --accent-dark-rgb: 4 120 87;
+      --accent-wash-rgb: 18 88 61; --accent-deep: #10472f;
+      --button-text: #071d14; --button-start: #a3e635; --button-end: #34d399; --button-hover-end: #6ee7b7;
+    }
+    :root[data-theme="red"] {
+      --background: #100b0d; --surface: #181012; --surface-raised: #23161b; --line: #38232a;
+      --accent: #ef4444; --accent-light: #fda4af; --accent-dark: #b91c1c; --accent-strong: #f87171;
+      --accent-rgb: 239 68 68; --accent-light-rgb: 253 164 175; --accent-dark-rgb: 185 28 28;
+      --accent-wash-rgb: 105 35 42; --accent-deep: #4b1818;
+      --button-text: #fff; --button-start: #b91c1c; --button-end: #dc2626; --button-hover-end: #b91c1c;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 82% 4%, rgb(var(--accent-dark-rgb) / 25%), transparent 32rem), var(--background);
+      color: var(--text); font: 1rem/1.65 var(--sans); -webkit-font-smoothing: antialiased;
+      cursor: var(--theme-cursor);
+    }
+    a, button { color: inherit; cursor: var(--theme-cursor); }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-light); outline-offset: 4px; }
+    .shell { width: min(var(--width), calc(100% - 3rem)); margin-inline: auto; }
+    .topbar { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; font-size: .88rem; font-weight: 750; text-decoration: none; }
+    .brand-mark { display: grid; width: 2rem; height: 2rem; place-items: center; border: 1px solid rgb(var(--accent-light-rgb) / 42%); border-radius: .65rem; color: var(--accent-light); }
+    .brand-mark .brand-icon { width: 1.3rem; height: 1.3rem; overflow: visible; }
+    .top-actions { display: flex; align-items: center; gap: .65rem; }
+    .back-link, .button {
+      min-height: 42px; padding: .55rem .85rem; border: 1px solid var(--line); border-radius: .65rem;
+      background: var(--surface); color: var(--text); font: 700 .8rem var(--sans); text-decoration: none;
+      transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+    }
+    .back-link:hover, .button:hover { transform: translateY(-2px); border-color: var(--accent); background: var(--surface-raised); box-shadow: 0 0 18px rgb(var(--accent-rgb) / 15%); }
+    .language-switch { display: inline-flex; align-items: center; gap: .15rem; padding: .2rem; border: 1px solid var(--line); border-radius: 999px; background: var(--background); }
+    .language-option { min-width: 2.45rem; min-height: 2rem; padding: .3rem .6rem; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--muted); font: 750 .72rem var(--sans); }
+    .language-option:hover { color: var(--text); }
+    .language-option[aria-pressed="true"] { border-color: rgb(var(--accent-light-rgb) / 42%); background: linear-gradient(120deg, var(--button-start), var(--button-end)); color: var(--button-text); }
+    .header-controls { display: flex; align-items: center; gap: .45rem; }
+    .theme-picker { position: relative; }
+    .theme-picker summary { display: inline-flex; min-height: 2.4rem; align-items: center; gap: .4rem; padding: .25rem .65rem; border: 1px solid var(--line); border-radius: 999px; background: var(--background); color: var(--muted); font: 750 .72rem var(--sans); cursor: pointer; list-style: none; }
+    .theme-picker summary::-webkit-details-marker { display: none; }
+    .theme-current-swatch { width: .75rem; height: .75rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 17%); }
+    .theme-picker[open] summary, .theme-picker summary:hover { border-color: var(--accent); color: var(--text); }
+    .theme-options { position: absolute; z-index: 8; top: calc(100% + .55rem); right: 0; display: grid; width: 13.5rem; gap: .25rem; padding: .5rem; border: 1px solid var(--line); border-radius: .8rem; background: var(--surface); box-shadow: 0 16px 36px rgb(0 0 0 / 35%); }
+    .theme-option { display: flex; min-height: 2.5rem; align-items: center; gap: .65rem; padding: .45rem .6rem; border: 1px solid transparent; border-radius: .55rem; background: transparent; color: var(--text); font: 650 .78rem var(--sans); text-align: left; cursor: pointer; }
+    .theme-option:hover, .theme-option[aria-pressed="true"] { border-color: var(--accent); background: var(--surface-raised); }
+    .theme-swatch { width: .9rem; height: .9rem; flex: 0 0 .9rem; border-radius: 50%; }
+    .theme-option[data-theme-option="teal"] .theme-swatch { background: linear-gradient(135deg, #18b6a4 50%, #71e6d3 50%); }
+    .theme-option[data-theme-option="blue"] .theme-swatch { background: linear-gradient(135deg, #2563eb 50%, #67e8f9 50%); }
+    .theme-option[data-theme-option="violet"] .theme-swatch { background: linear-gradient(135deg, #8b5cf6 50%, #c4b5fd 50%); }
+    .theme-option[data-theme-option="emerald"] .theme-swatch { background: linear-gradient(135deg, #10b981 50%, #a3e635 50%); }
+    .theme-option[data-theme-option="red"] .theme-swatch { background: linear-gradient(135deg, #ef4444 50%, #fda4af 50%); }
+    .eyebrow { display: inline-flex; align-items: center; gap: .6rem; margin-bottom: .85rem; color: var(--accent-light); font-size: .72rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow-pulse { width: .45rem; height: .45rem; flex: 0 0 .45rem; border-radius: 50%; background: var(--accent); animation: eyebrow-pulse 1.7s ease-out infinite; }
+    .eyebrow-line { width: 1.35rem; height: 1px; flex: 0 0 1.35rem; background: currentColor; }
+    @keyframes eyebrow-pulse {
+      0% { box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / 48%); }
+      70%, 100% { box-shadow: 0 0 0 6px rgb(var(--accent-rgb) / 0%); }
+    }
+    main { padding-block: clamp(3rem, 7vw, 6rem); }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 500; letter-spacing: -.035em; }
+    h1 { max-width: 800px; margin: 0 0 1rem; font-size: clamp(2.75rem, 7vw, 5.2rem); line-height: 1; }
+    h1 .accent-text { color: var(--accent-light); font-style: italic; }
+    .intro { max-width: 730px; margin-bottom: 2rem; color: var(--muted); font-size: 1.08rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
+    .tags span { padding: .35rem .65rem; border: 1px solid rgb(var(--accent-light-rgb) / 20%); border-radius: 999px; background: rgb(var(--accent-wash-rgb) / 18%); color: #d2e3e1; font-size: .73rem; font-weight: 650; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; margin-bottom: 2rem; }
+    .metric { padding: 1rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease; }
+    .metric:hover { transform: translateY(-2px); border-color: rgb(var(--accent-rgb) / 52%); background: rgb(var(--accent-wash-rgb) / 18%); }
+    .metric strong { display: block; margin-bottom: .25rem; color: var(--accent-light); font: 1.45rem var(--serif); }
+    .metric span { color: var(--muted); font-size: .74rem; }
+    .dashboard { margin: 0 0 3.5rem; padding: .85rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--background); transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease; }
+    .dashboard:hover { transform: translateY(-2px); border-color: rgb(var(--accent-rgb) / 52%); background: rgb(var(--accent-wash-rgb) / 18%); }
+    .dashboard img { display: block; width: 100%; height: auto; object-fit: contain; }
+    .dashboard figcaption { padding: .75rem .25rem .1rem; color: var(--muted); font-size: .78rem; }
+    .overview-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .detail-card { padding: 1.3rem; border: 1px solid var(--line); border-radius: .85rem; background: linear-gradient(145deg, var(--surface-raised), var(--surface)); transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease, background 200ms ease; }
+    .detail-card:hover, .detail-card:focus-within { transform: translateY(-4px); border-color: rgb(var(--accent-rgb) / 62%); background: radial-gradient(ellipse at 50% 0%, rgb(var(--accent-rgb) / 16%), transparent 66%), var(--surface-raised); box-shadow: 0 0 34px rgb(var(--accent-rgb) / 13%), 0 16px 38px rgb(0 0 0 / 24%); }
+    .detail-card h2 { margin-bottom: .85rem; font-size: 1.45rem; }
+    .detail-card h2::after {
+      display: block; width: 2.5rem; height: 3px; margin-top: .65rem; border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-light) 0 5px, var(--accent) 5px calc(100% - 5px), var(--accent-light) calc(100% - 5px));
+      content: ""; animation: detail-rule-pulse 1.7s ease-out infinite;
+    }
+    @keyframes detail-rule-pulse {
+      0%, 100% { opacity: .62; filter: drop-shadow(0 0 0 rgb(var(--accent-rgb) / 0%)); }
+      50% { opacity: 1; filter: drop-shadow(0 0 5px rgb(var(--accent-rgb) / 65%)); }
+    }
+    .detail-card p, .detail-card ul { margin-bottom: 0; color: var(--muted); font-size: .88rem; }
+    .detail-card ul { padding-left: 1.2rem; }
+    .detail-card li + li { margin-top: .4rem; }
+    .note { margin-top: 1rem; padding: 1rem; border-left: 3px solid var(--accent); background: rgb(var(--accent-wash-rgb) / 12%); color: var(--muted); font-size: .8rem; }
+    .note p { margin: 0; }
+    .closing { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2rem; padding: 1.3rem; border: 1px solid rgb(var(--accent-rgb) / 28%); border-radius: .9rem; background: rgb(var(--accent-wash-rgb) / 13%); transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease; }
+    .closing:hover, .closing:focus-within { transform: translateY(-2px); border-color: rgb(var(--accent-rgb) / 52%); background: rgb(var(--accent-wash-rgb) / 22%); }
+    .closing p { max-width: 540px; margin: 0; color: var(--muted); }
+    .button.primary { border-color: var(--accent); background: linear-gradient(120deg, var(--button-start), var(--button-end)); color: var(--button-text); }
+    .button.primary:hover { border-color: var(--accent-light); background: linear-gradient(120deg, var(--button-start), var(--button-hover-end)); box-shadow: 0 6px 22px rgb(var(--accent-rgb) / 25%); }
+    footer { padding-block: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .76rem; }
+    footer .shell { display: flex; justify-content: space-between; gap: 1rem; }
+    footer p { margin: 0; }
+    @media (max-width: 700px) {
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 620px) {
+      .shell { width: min(var(--width), calc(100% - 2rem)); }
+      .topbar { min-height: 68px; flex-wrap: wrap; padding-block: .45rem; }
+      .brand { font-size: .78rem; }
+      .top-actions { width: 100%; justify-content: space-between; }
+      .theme-options { position: fixed; top: 8rem; right: .75rem; width: min(13.5rem, calc(100vw - 2rem)); }
+      .overview-grid { grid-template-columns: 1fr; }
+      .dashboard { padding: .4rem; }
+      footer .shell { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .eyebrow-pulse, .detail-card h2::after { animation: none; }
+      .detail-card, .metric, .dashboard, .closing, .button, .back-link { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="index.html?lang=pt&amp;theme=teal#projetos" aria-label="Voltar ao portfólio" data-pt-aria="Voltar ao portfólio" data-en-aria="Back to the portfolio">
+      <span class="brand-mark" aria-hidden="true"><svg class="brand-icon" viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="16" rx="13" ry="5.6" stroke="var(--accent)" stroke-width="1.7"/><ellipse cx="16" cy="16" rx="13" ry="5.6" stroke="var(--accent-light)" stroke-width="1.7" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5.6" stroke="var(--text)" stroke-width="1.7" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="2.5" fill="var(--accent)"/></svg></span>
+      <span>Leonardo Lins</span>
+    </a>
+    <div class="top-actions">
+      <a class="back-link" href="index.html?lang=pt&amp;theme=teal#topo" data-pt="← Início" data-en="← Home">← Início</a>
+      <div class="header-controls">
+        <details class="theme-picker">
+          <summary><span class="theme-current-swatch" aria-hidden="true"></span><span data-pt="Paleta" data-en="Palette">Paleta</span></summary>
+          <div class="theme-options" role="group" aria-label="Paletas de cores / Color palettes">
+            <button class="theme-option" type="button" data-theme-option="teal" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span data-pt="Azul-petróleo e ciano" data-en="Teal and cyan">Azul-petróleo e ciano</span></button>
+            <button class="theme-option" type="button" data-theme-option="blue" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span data-pt="Azul royal e ciano" data-en="Royal blue and cyan">Azul royal e ciano</span></button>
+            <button class="theme-option" type="button" data-theme-option="violet" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span data-pt="Violeta e lavanda" data-en="Violet and lavender">Violeta e lavanda</span></button>
+            <button class="theme-option" type="button" data-theme-option="emerald" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span data-pt="Esmeralda e lima" data-en="Emerald and lime">Esmeralda e lima</span></button>
+            <button class="theme-option" type="button" data-theme-option="red" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span data-pt="Vermelho e coral" data-en="Red and coral">Vermelho e coral</span></button>
+          </div>
+        </details>
+        <div class="language-switch" role="group" aria-label="Idioma / Language">
+          <button class="language-option" type="button" data-language="pt" aria-label="Português" aria-pressed="true">PT</button>
+          <button class="language-option" type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="shell">
+    <p class="eyebrow"><span class="eyebrow-pulse" aria-hidden="true"></span><span data-pt="Projeto em destaque" data-en="Featured project">Projeto em destaque</span><span class="eyebrow-line" aria-hidden="true"></span><span data-pt="Python e Power BI" data-en="Python and Power BI">Python e Power BI</span><span class="eyebrow-pulse" aria-hidden="true"></span></p>
+    <h1><span data-pt="Steam — exploração de" data-en="Steam —">Steam — exploração de</span> <span class="accent-text" data-pt="catálogo" data-en="catalog exploration">catálogo</span></h1>
+    <p class="intro" data-pt="Um projeto completo de preparação e exploração de dados de jogos da Steam, da limpeza da base em Python à criação de um dashboard interativo para investigar o catálogo." data-en="An end-to-end project exploring Steam game data, from cleaning the dataset in Python to building an interactive dashboard for investigating the catalog.">Um projeto completo de preparação e exploração de dados de jogos da Steam, da limpeza da base em Python à criação de um dashboard interativo para investigar o catálogo.</p>
+    <div class="tags" aria-label="Tecnologias"><span>Python</span><span>Pandas</span><span>NumPy</span><span>Power BI</span><span>Power Query</span><span>DAX</span></div>
+    <div class="metrics" aria-label="Indicadores da base analisada">
+      <div class="metric"><strong data-pt="124.644" data-en="124,644">124.644</strong><span data-pt="títulos" data-en="titles">títulos</span></div>
+      <div class="metric"><strong data-pt="144 mi" data-en="144M">144 mi</strong><span data-pt="avaliações na base" data-en="reviews in the dataset">avaliações na base</span></div>
+      <div class="metric"><strong data-pt="86,2%" data-en="86.2%">86,2%</strong><span data-pt="aprovação geral" data-en="overall positive reviews">aprovação geral</span></div>
+      <div class="metric"><strong data-pt="US$ 6,11" data-en="US$ 6.11">US$ 6,11</strong><span data-pt="preço médio dos títulos pagos" data-en="average price of paid games">preço médio dos títulos pagos</span></div>
+    </div>
+    <figure class="dashboard">
+      <img src="assets/projeto-steam.png" alt="Dashboard com indicadores e visão geral do catálogo Steam" data-en-alt="Steam catalog overview dashboard with summary metrics" width="1432" height="805">
+      <figcaption data-pt="Captura da página Visão Geral do Catálogo do dashboard." data-en="Screenshot from the Catalog Overview page of the dashboard.">Captura da página Visão Geral do Catálogo do dashboard.</figcaption>
+    </figure>
+    <div class="overview-grid">
+      <section class="detail-card">
+        <h2 data-pt="O que dá para investigar" data-en="What you can explore">O que dá para investigar</h2>
+        <ul>
+          <li data-pt="Lançamentos por ano, gêneros e faixas de preço." data-en="Release years, genres, and price ranges.">Lançamentos por ano, gêneros e faixas de preço.</li>
+          <li data-pt="Avaliações, volume de reviews e indicadores de aprovação." data-en="Reviews, review counts, and positive-rating metrics.">Avaliações, volume de reviews e indicadores de aprovação.</li>
+          <li data-pt="Busca de títulos com filtros de preço, gênero e idioma de áudio." data-en="Game lookup with price, genre, and audio-language filters.">Busca de títulos com filtros de preço, gênero e idioma de áudio.</li>
+          <li data-pt="Exploração de métricas de atividade, como Peak CCU." data-en="Exploration of activity metrics such as Peak CCU.">Exploração de métricas de atividade, como Peak CCU.</li>
+        </ul>
+      </section>
+      <section class="detail-card">
+        <h2 data-pt="Do dado ao dashboard" data-en="From dataset to dashboard">Do dado ao dashboard</h2>
+        <p data-pt="O notebook de ETL documenta a inspeção, limpeza, conversão de tipos, criação de métricas e exportação da base tratada. Outro notebook registra a análise exploratória; depois, o Power BI organiza os indicadores e filtros em duas páginas interativas." data-en="The ETL notebook documents data inspection, cleaning, type conversion, metric creation, and export of the prepared dataset. A second notebook records the exploratory analysis; Power BI then organizes the indicators and filters into two interactive pages.">O notebook de ETL documenta a inspeção, limpeza, conversão de tipos, criação de métricas e exportação da base tratada. Outro notebook registra a análise exploratória; depois, o Power BI organiza os indicadores e filtros em duas páginas interativas.</p>
+      </section>
+      <section class="detail-card">
+        <h2 data-pt="Tecnologias e etapas" data-en="Tools and workflow">Tecnologias e etapas</h2>
+        <p data-pt="Python, Pandas e NumPy apoiam a preparação dos dados; Matplotlib e Seaborn aparecem na análise exploratória; Power Query, modelagem e DAX compõem o relatório no Power BI." data-en="Python, Pandas, and NumPy support data preparation; Matplotlib and Seaborn are used in exploratory analysis; Power Query, data modeling, and DAX power the Power BI report.">Python, Pandas e NumPy apoiam a preparação dos dados; Matplotlib e Seaborn aparecem na análise exploratória; Power Query, modelagem e DAX compõem o relatório no Power BI.</p>
+      </section>
+      <section class="detail-card">
+        <h2 data-pt="Uma nota sobre os números" data-en="A note about the numbers">Uma nota sobre os números</h2>
+        <p data-pt="Esses indicadores resumem a base usada no projeto; não representam dados ao vivo da loja Steam. Os preços estão em dólares americanos e podem não refletir os valores praticados na região brasileira." data-en="These figures summarize the dataset used in the project; they are not live Steam store data. Prices are in US dollars and may not reflect prices in the Brazilian region.">Esses indicadores resumem a base usada no projeto; não representam dados ao vivo da loja Steam. Os preços estão em dólares americanos e podem não refletir os valores praticados na região brasileira.</p>
+      </section>
+    </div>
+    <div class="closing">
+      <p data-pt="Quer consultar os notebooks, a base tratada e o arquivo do dashboard?" data-en="Want to review the notebooks, cleaned dataset, and dashboard file?">Quer consultar os notebooks, a base tratada e o arquivo do dashboard?</p>
+      <a class="button primary" href="https://github.com/LeonardoLinsAbreu/Projeto_Steam_Analises" target="_blank" rel="noopener noreferrer"><span data-pt="Abrir repositório no GitHub" data-en="Open the GitHub repository">Abrir repositório no GitHub</span> ↗</a>
+    </div>
+  </main>
+  <footer><div class="shell"><p>© Leonardo Lins de Abreu Borges</p><p data-pt="Portfólio de Ciência de Dados" data-en="Data Science portfolio">Portfólio de Ciência de Dados</p></div></footer>
+  <script>
+    const languageButtons = document.querySelectorAll("[data-language]");
+    const themes = ["teal", "blue", "violet", "emerald", "red"];
+    const themePicker = document.querySelector(".theme-picker");
+    let currentLanguage = new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "pt";
+    function updateThemeArtwork() {
+      const styles = getComputedStyle(document.documentElement);
+      const accent = styles.getPropertyValue("--accent").trim();
+      const accentLight = styles.getPropertyValue("--accent-light").trim();
+      const background = styles.getPropertyValue("--background").trim();
+      const text = styles.getPropertyValue("--text").trim();
+      const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="16" rx="13" ry="5.6" stroke="${accent}" stroke-width="1.7"/><ellipse cx="16" cy="16" rx="13" ry="5.6" stroke="${accentLight}" stroke-width="1.7" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5.6" stroke="${text}" stroke-width="1.7" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="2.5" fill="${accent}"/></svg>`;
+      const cursor = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="7" cy="7" r="2" fill="${accent}" stroke="${background}" stroke-width="1"/><ellipse cx="17" cy="17" rx="12" ry="5" stroke="${accent}" stroke-width="1.8"/><ellipse cx="17" cy="17" rx="12" ry="5" stroke="${accentLight}" stroke-width="1.8" transform="rotate(60 17 17)"/><ellipse cx="17" cy="17" rx="12" ry="5" stroke="${text}" stroke-width="1.8" transform="rotate(120 17 17)"/><circle cx="17" cy="17" r="2" fill="${accent}"/></svg>`;
+      const iconUrl = `data:image/svg+xml,${encodeURIComponent(icon)}`;
+      const cursorUrl = `data:image/svg+xml,${encodeURIComponent(cursor)}`;
+      document.querySelector('link[rel="icon"]').href = iconUrl;
+      document.documentElement.style.setProperty("--theme-cursor", `url("${cursorUrl}") 7 7, auto`);
+    }
+    function syncPageContext() {
+      const theme = document.documentElement.dataset.theme;
+      const params = new URLSearchParams(window.location.search);
+      params.set("lang", currentLanguage);
+      params.set("theme", theme);
+      history.replaceState(null, "", `${window.location.pathname}?${params.toString()}${window.location.hash}`);
+      document.querySelector(".brand").href = `index.html?lang=${currentLanguage}&theme=${theme}#projetos`;
+      document.querySelector(".back-link").href = `index.html?lang=${currentLanguage}&theme=${theme}#topo`;
+    }
+    function applyTheme(theme) {
+      if (!themes.includes(theme)) return;
+      document.documentElement.dataset.theme = theme;
+      updateThemeArtwork();
+      document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue("--background").trim();
+      document.querySelectorAll("[data-theme-option]").forEach((button) => {
+        button.setAttribute("aria-pressed", button.dataset.themeOption === theme ? "true" : "false");
+      });
+      syncPageContext();
+    }
+    document.querySelectorAll("[data-theme-option]").forEach((button) => {
+      button.addEventListener("click", () => {
+        applyTheme(button.dataset.themeOption);
+        localStorage.setItem("portfolio-theme", button.dataset.themeOption);
+        themePicker.open = false;
+      });
+    });
+    const requestedTheme = new URLSearchParams(window.location.search).get("theme");
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    const initialTheme = themes.includes(requestedTheme) ? requestedTheme : themes.includes(savedTheme) ? savedTheme : "teal";
+    if (themes.includes(requestedTheme)) localStorage.setItem("portfolio-theme", requestedTheme);
+    applyTheme(initialTheme);
+    window.addEventListener("storage", (event) => {
+      if (event.key === "portfolio-theme") applyTheme(event.newValue);
+    });
+    function setLanguage(language) {
+      currentLanguage = language;
+      document.documentElement.lang = currentLanguage === "pt" ? "pt-BR" : "en";
+      document.querySelectorAll("[data-pt]").forEach((element) => {
+        element.textContent = element.getAttribute(`data-${currentLanguage}`);
+      });
+      document.querySelectorAll("[data-en-aria]").forEach((element) => {
+        element.setAttribute("aria-label", currentLanguage === "pt" ? "Voltar ao portfólio" : element.dataset.enAria);
+      });
+      document.querySelectorAll("[data-en-alt]").forEach((element) => {
+        element.alt = currentLanguage === "pt" ? "Dashboard com indicadores e visão geral do catálogo Steam" : element.dataset.enAlt;
+      });
+      languageButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", button.dataset.language === currentLanguage ? "true" : "false");
+      });
+      document.title = currentLanguage === "pt" ? "Steam — exploração de dados | Leonardo Lins" : "Steam — data exploration | Leonardo Lins";
+      syncPageContext();
+    }
+
+    languageButtons.forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.language));
+    });
+    setLanguage(currentLanguage);
+  </script>
+</body>
+</html>

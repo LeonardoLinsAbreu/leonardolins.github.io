@@ -1,1 +1,1309 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1114">
+  <meta id="page-description" name="description" content="Portfólio de Leonardo Lins de Abreu Borges: projetos de Ciência de Dados com Python e Power BI.">
+  <meta property="og:title" content="Leonardo Lins — Portfólio de Dados">
+  <meta property="og:description" content="Projetos de dados, competências e trajetória de Leonardo Lins de Abreu Borges.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="assets/data-science.svg">
+  <title>Leonardo Lins — Portfólio de Dados</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0b1114;
+      --surface: #111a1d;
+      --surface-raised: #172326;
+      --theme-cursor: url("assets/atom-cursor.svg") 7 7, auto;
+      --text: #f1f7f6;
+      --muted: #a9bdc1;
+      --line: #26383c;
+      --accent: #18b6a4;
+      --accent-light: #71e6d3;
+      --accent-dark: #0f7f75;
+      --accent-strong: #28c6b2;
+      --accent-rgb: 24 182 164;
+      --accent-light-rgb: 113 230 211;
+      --accent-dark-rgb: 15 127 117;
+      --accent-wash-rgb: 18 89 81;
+      --accent-deep: #0e4b47;
+      --button-text: #062b2a;
+      --button-start: #71e6d3;
+      --button-end: #18b6a4;
+      --button-hover-end: #35cbb6;
+      --width: 1160px;
+      --sans: "Segoe UI", Arial, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    :root[data-theme="blue"] {
+      --background: #0b0e16; --surface: #111522; --surface-raised: #171e2e; --line: #283149;
+      --accent: #2563eb; --accent-light: #67e8f9; --accent-dark: #1d4ed8; --accent-strong: #3b82f6;
+      --accent-rgb: 37 99 235; --accent-light-rgb: 103 232 249; --accent-dark-rgb: 29 78 216;
+      --accent-wash-rgb: 25 55 130; --accent-deep: #132d68;
+      --button-text: #fff; --button-start: #1d4ed8; --button-end: #2563eb; --button-hover-end: #1e40af;
+    }
+    :root[data-theme="violet"] {
+      --background: #0e0b13; --surface: #15111c; --surface-raised: #1e1828; --line: #33283f;
+      --accent: #8b5cf6; --accent-light: #c4b5fd; --accent-dark: #6d28d9; --accent-strong: #a78bfa;
+      --accent-rgb: 139 92 246; --accent-light-rgb: 196 181 253; --accent-dark-rgb: 109 40 217;
+      --accent-wash-rgb: 66 40 110; --accent-deep: #33205b;
+      --button-text: #fff; --button-start: #6d28d9; --button-end: #7c3aed; --button-hover-end: #6d28d9;
+    }
+    :root[data-theme="emerald"] {
+      --background: #0b110e; --surface: #111a15; --surface-raised: #17231d; --line: #28382e;
+      --accent: #10b981; --accent-light: #a3e635; --accent-dark: #047857; --accent-strong: #34d399;
+      --accent-rgb: 16 185 129; --accent-light-rgb: 163 230 53; --accent-dark-rgb: 4 120 87;
+      --accent-wash-rgb: 18 88 61; --accent-deep: #10472f;
+      --button-text: #071d14; --button-start: #a3e635; --button-end: #34d399; --button-hover-end: #6ee7b7;
+    }
+    :root[data-theme="red"] {
+      --background: #100b0d; --surface: #181012; --surface-raised: #23161b; --line: #38232a;
+      --accent: #ef4444; --accent-light: #fda4af; --accent-dark: #b91c1c; --accent-strong: #f87171;
+      --accent-rgb: 239 68 68; --accent-light-rgb: 253 164 175; --accent-dark-rgb: 185 28 28;
+      --accent-wash-rgb: 105 35 42; --accent-deep: #4b1818;
+      --button-text: #fff; --button-start: #b91c1c; --button-end: #dc2626; --button-hover-end: #b91c1c;
+    }
 
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 82% 7%, rgb(var(--accent-dark-rgb) / 25%), transparent 30rem),
+        radial-gradient(ellipse at 0% 50%, rgb(var(--accent-wash-rgb) / 13%), transparent 35rem),
+        var(--background);
+      color: var(--text);
+      font: 1rem/1.65 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      cursor: var(--theme-cursor);
+    }
+    a, button { color: inherit; cursor: var(--theme-cursor); }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-light); outline-offset: 4px; }
+    .touch-cursor {
+      position: fixed; z-index: 20; width: 36px; height: 36px; pointer-events: none;
+      opacity: 0; visibility: hidden; filter: drop-shadow(0 3px 8px rgb(0 0 0 / 45%));
+      transition: opacity 140ms ease, visibility 140ms ease;
+    }
+    .touch-cursor.is-visible { opacity: 1; visibility: visible; }
+    .shell { width: min(var(--width), calc(100% - 3rem)); margin-inline: auto; }
+    .skip {
+      position: absolute; z-index: 8; top: .75rem; left: .75rem;
+      transform: translateY(-180%); padding: .65rem 1rem;
+      border-radius: .5rem; background: var(--text); color: var(--background);
+    }
+    .skip:focus { transform: translateY(0); }
+    .header {
+      position: sticky; z-index: 5; top: 0;
+      border-bottom: 1px solid rgb(255 255 255 / 7%);
+      background: rgb(11 17 20 / 88%); backdrop-filter: blur(16px);
+    }
+    .header-inner { display: flex; min-height: 76px; align-items: center; justify-content: space-between; gap: 2rem; }
+    .wordmark { display: inline-flex; align-items: center; gap: .7rem; font-size: .9rem; font-weight: 750; letter-spacing: -.02em; text-decoration: none; }
+    .mark {
+      display: grid; width: 2.25rem; height: 2.25rem; place-items: center;
+      border: 1px solid rgb(var(--accent-light-rgb) / 42%); border-radius: .7rem;
+      background: linear-gradient(145deg, var(--accent-deep), var(--surface)); color: var(--accent-light);
+    }
+    .mark .brand-icon { width: 1.45rem; height: 1.45rem; overflow: visible; }
+    .nav { display: flex; align-items: center; gap: clamp(.85rem, 2.3vw, 1.8rem); margin: 0; padding: 0; list-style: none; }
+    .nav a {
+      position: relative; display: inline-block; padding-block: .3rem;
+      color: var(--muted); font-size: .84rem; font-weight: 650; text-decoration: none;
+      transition: color 160ms ease;
+    }
+    .nav a::after {
+      position: absolute; right: 0; bottom: -.05rem; left: 0; height: 2px; border-radius: 999px;
+      background: var(--accent); content: ""; transform: scaleX(0); transform-origin: left;
+      transition: transform 220ms ease;
+    }
+    .nav a:hover, .nav a[aria-current="location"] { color: var(--text); }
+    .nav a:hover::after, .nav a:focus-visible::after, .nav a[aria-current="location"]::after { transform: scaleX(1); }
+    .language-switch { display: inline-flex; align-items: center; gap: .15rem; padding: .2rem; border: 1px solid var(--line); border-radius: 999px; background: var(--background); }
+    .language-option { min-width: 2.45rem; min-height: 2rem; padding: .3rem .6rem; border: 1px solid transparent; border-radius: 999px; background: transparent; color: var(--muted); font: 750 .72rem var(--sans); }
+    .language-option:hover { color: var(--text); }
+    .language-option[aria-pressed="true"] { border-color: rgb(var(--accent-light-rgb) / 42%); background: linear-gradient(120deg, var(--button-start), var(--button-end)); color: var(--button-text); }
+    .header-controls { display: flex; align-items: center; gap: .45rem; }
+    .theme-picker { position: relative; }
+    .theme-picker summary {
+      display: inline-flex; min-height: 2.4rem; align-items: center; gap: .4rem; padding: .25rem .65rem;
+      border: 1px solid var(--line); border-radius: 999px; background: var(--background);
+      color: var(--muted); font: 750 .72rem var(--sans); cursor: pointer; list-style: none;
+    }
+    .theme-picker summary::-webkit-details-marker { display: none; }
+    .theme-current-swatch { width: .75rem; height: .75rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / 17%); }
+    .theme-picker[open] summary, .theme-picker summary:hover { border-color: var(--accent); color: var(--text); }
+    .theme-options {
+      position: absolute; z-index: 8; top: calc(100% + .55rem); right: 0; display: grid; width: 13.5rem;
+      gap: .25rem; padding: .5rem; border: 1px solid var(--line); border-radius: .8rem;
+      background: var(--surface); box-shadow: 0 16px 36px rgb(0 0 0 / 35%);
+    }
+    .theme-option {
+      display: flex; min-height: 2.5rem; align-items: center; gap: .65rem; padding: .45rem .6rem;
+      border: 1px solid transparent; border-radius: .55rem; background: transparent;
+      color: var(--text); font: 650 .78rem var(--sans); text-align: left; cursor: pointer;
+    }
+    .theme-option:hover, .theme-option[aria-pressed="true"] { border-color: var(--line); background: var(--surface-raised); }
+    .theme-option[aria-pressed="true"] { border-color: var(--accent); }
+    .theme-swatch { width: .9rem; height: .9rem; flex: 0 0 .9rem; border-radius: 50%; }
+    .theme-option[data-theme-option="teal"] .theme-swatch { background: linear-gradient(135deg, #18b6a4 50%, #71e6d3 50%); }
+    .theme-option[data-theme-option="blue"] .theme-swatch { background: linear-gradient(135deg, #2563eb 50%, #67e8f9 50%); }
+    .theme-option[data-theme-option="violet"] .theme-swatch { background: linear-gradient(135deg, #8b5cf6 50%, #c4b5fd 50%); }
+    .theme-option[data-theme-option="emerald"] .theme-swatch { background: linear-gradient(135deg, #10b981 50%, #a3e635 50%); }
+    .theme-option[data-theme-option="red"] .theme-swatch { background: linear-gradient(135deg, #ef4444 50%, #fda4af 50%); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2 { font-family: var(--serif); font-weight: 500; letter-spacing: -.045em; }
+    .hero {
+      position: relative; display: grid; min-height: min(760px, calc(100svh - 76px));
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr);
+      align-items: center; gap: clamp(3rem, 7vw, 6rem); padding-block: clamp(5rem, 9vw, 8rem);
+    }
+    .hero::before {
+      position: absolute; z-index: -1; top: 10%; right: 3%; width: min(38vw, 460px); aspect-ratio: 1;
+      border-radius: 50%; background: radial-gradient(circle, rgb(var(--accent-rgb) / 27%), transparent 68%);
+      content: "";
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: .6rem; margin-bottom: 1.25rem;
+      color: var(--accent-light); font-size: .73rem; font-weight: 800;
+      letter-spacing: .15em; text-transform: uppercase;
+    }
+    .eyebrow::before { display: none; }
+    .hero-eyebrow-line { width: 1.35rem; height: 1px; flex: 0 0 1.35rem; background: currentColor; }
+    .eyebrow-pulse {
+      display: inline-block; width: .45rem; height: .45rem; flex: 0 0 .45rem; border-radius: 50%;
+      background: var(--accent); animation: eyebrow-pulse 1.7s ease-out infinite;
+    }
+    @keyframes eyebrow-pulse {
+      0% { box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / 48%); }
+      70%, 100% { box-shadow: 0 0 0 6px rgb(var(--accent-rgb) / 0%); }
+    }
+    h1 { max-width: 720px; margin-bottom: 1.4rem; font-size: clamp(3.5rem, 7.6vw, 6.7rem); line-height: .96; }
+    h1 span, .accent-text { color: var(--accent-light); font-style: italic; }
+    .hero-copy { max-width: 570px; margin-bottom: 2.1rem; color: var(--muted); font-size: clamp(1.05rem, 1.7vw, 1.2rem); }
+    .actions { display: flex; flex-wrap: wrap; gap: .7rem; }
+    .button {
+      display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: .55rem;
+      padding: .68rem 1rem; border: 1px solid var(--line); border-radius: .75rem;
+      background: rgb(17 26 29 / 76%); color: var(--text); font-size: .83rem;
+      font-weight: 750; text-decoration: none; transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+    .button-icon { display: block; width: 1rem; height: 1rem; flex: 0 0 1rem; }
+    img.button-icon.github-icon { filter: brightness(0) invert(1); }
+    .button:hover { transform: translateY(-2px); border-color: var(--accent); background: var(--surface-raised); }
+    .button.primary { border-color: var(--accent); background: linear-gradient(120deg, var(--button-start), var(--button-end)); color: var(--button-text); }
+    .button.primary:hover { background: linear-gradient(120deg, var(--button-start), var(--button-hover-end)); }
+    .hero-art {
+      position: relative; display: grid; min-height: 430px; place-items: center; isolation: isolate;
+      border: 1px solid rgb(var(--accent-light-rgb) / 17%); border-radius: 1.6rem;
+      background: radial-gradient(ellipse at 52% 44%, rgb(var(--accent-rgb) / 21%), transparent 58%),
+        linear-gradient(145deg, var(--surface-raised), var(--background) 78%);
+      box-shadow: inset 0 1px rgb(255 255 255 / 4%), 0 24px 60px rgb(0 0 0 / 18%);
+    }
+    .hero-art::before, .hero-art::after {
+      position: absolute; z-index: 0; content: "";
+    }
+    .hero-art::before {
+      inset: 12%; border: 1px solid rgb(var(--accent-light-rgb) / 9%); border-radius: 1.1rem;
+      background: linear-gradient(90deg, rgb(255 255 255 / 3%) 1px, transparent 1px),
+        linear-gradient(rgb(255 255 255 / 3%) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .hero-art::after {
+      top: 8%; left: 30%; width: 42%; aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle, rgb(var(--accent-rgb) / 18%), transparent 70%); filter: blur(18px);
+    }
+    .network-panel {
+      position: relative; z-index: 1; display: grid; width: min(calc(100% - 2rem), 470px);
+      gap: .6rem; margin-inline: auto; padding: 1.1rem 1.2rem;
+      border: 1px solid rgb(var(--accent-light-rgb) / 15%); border-radius: 1.1rem;
+      background: linear-gradient(145deg, var(--surface-raised), var(--surface) 72%);
+      box-shadow: 0 20px 50px rgb(0 0 0 / 22%), inset 0 1px rgb(255 255 255 / 5%);
+    }
+    .network-topbar { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding-bottom: .55rem; border-bottom: 1px solid var(--line); }
+    .network-brand { display: inline-flex; align-items: center; gap: .5rem; color: var(--muted); font-size: .55rem; font-weight: 800; letter-spacing: .11em; }
+    .network-mark { display: grid; width: 1.35rem; height: 1.35rem; place-items: center; border: 1px solid rgb(var(--accent-light-rgb) / 25%); border-radius: .4rem; color: var(--accent-light); }
+    .network-mark svg { width: .85rem; height: .85rem; }
+    .network-chip { display: inline-flex; align-items: center; gap: .35rem; padding: .27rem .45rem; border: 1px solid rgb(var(--accent-light-rgb) / 18%); border-radius: 999px; color: var(--accent-light); font-size: .5rem; font-weight: 800; letter-spacing: .07em; }
+    .network-chip::before { width: .34rem; height: .34rem; border-radius: 50%; background: var(--accent); content: ""; box-shadow: 0 0 9px rgb(var(--accent-rgb) / 55%); }
+    .network-heading { display: flex; align-items: end; justify-content: space-between; gap: .7rem; }
+    .network-kicker { margin: 0 0 .24rem; color: var(--accent-light); font-size: .53rem; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; }
+    .network-title { margin: 0; color: var(--text); font: 700 clamp(1.05rem, 2.1vw, 1.35rem)/1.15 var(--serif); }
+    .network-layer-labels { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; color: var(--muted); font-size: .45rem; font-weight: 800; letter-spacing: .09em; text-align: center; text-transform: uppercase; }
+    .neural-graph {
+      position: relative; width: 100%; height: clamp(138px, 18vw, 190px); overflow: hidden;
+      border: 1px solid rgb(var(--accent-light-rgb) / 14%); border-radius: .8rem;
+      background: radial-gradient(ellipse at 50% 48%, rgb(var(--accent-rgb) / 11%), transparent 67%), var(--background);
+    }
+    .neural-graph::before { position: absolute; inset: 0; background-image: linear-gradient(rgb(255 255 255 / 2%) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 2%) 1px, transparent 1px); background-size: 24px 24px; content: ""; }
+    .neural-graph > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .neural-links path { fill: none; stroke: rgb(var(--accent-light-rgb) / 16%); stroke-width: 1.2; }
+    .neural-flow path { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2 12; animation: neural-flow 5.5s linear infinite; }
+    .neural-flow path:nth-child(even) { animation-delay: -2.3s; }
+    .neural-halo { fill: rgb(var(--accent-rgb) / 12%); }
+    .neural-node { fill: var(--surface-raised); stroke: var(--accent-light); stroke-width: 2; }
+    .neural-neuron.is-active .neural-node { transform-box: fill-box; transform-origin: center; animation: neural-pulse 3s ease-in-out infinite; }
+    .neural-neuron.is-active:nth-of-type(even) .neural-node { animation-delay: -1.4s; }
+    .neural-neuron.is-selected .neural-halo { fill: rgb(var(--accent-rgb) / 32%); }
+    .neural-neuron.is-selected .neural-node { fill: var(--accent); stroke: var(--text); stroke-width: 2.5; filter: drop-shadow(0 0 5px rgb(var(--accent-rgb) / 75%)); }
+    .neural-flow path.is-selected { stroke: var(--accent-light); stroke-width: 3; filter: drop-shadow(0 0 3px rgb(var(--accent-rgb) / 80%)); }
+    .network-core {
+      position: absolute; z-index: 2; top: 50%; left: 50%; display: grid; width: 42px; height: 42px;
+      place-items: center; transform: translate(-50%, -50%);
+      border: 1px solid rgb(var(--accent-light-rgb) / 38%); border-radius: 50%;
+      background: radial-gradient(circle at 50% 38%, rgb(var(--accent-rgb) / 24%), var(--surface) 78%);
+      box-shadow: 0 0 0 5px rgb(var(--accent-rgb) / 6%), 0 0 24px rgb(var(--accent-rgb) / 22%);
+      pointer-events: none; transition: box-shadow 180ms ease, border-color 180ms ease;
+    }
+    .network-core::before { position: absolute; inset: -4px; border: 1px dashed rgb(var(--accent-light-rgb) / 34%); border-radius: 50%; animation: neural-orbit 24s linear infinite; content: ""; }
+    .network-core svg { width: 26px; height: 26px; overflow: visible; transform-box: fill-box; transform-origin: center; animation: network-icon-spin 18s linear infinite; }
+    .network-core.is-selected { border-color: var(--accent-light); box-shadow: 0 0 0 7px rgb(var(--accent-rgb) / 13%), 0 0 30px rgb(var(--accent-rgb) / 38%); }
+    .network-tools { display: flex; flex-wrap: wrap; justify-content: center; gap: .38rem; }
+    .network-tool { display: inline-flex; align-items: center; gap: .32rem; padding: .3rem .46rem; border: 1px solid rgb(var(--accent-light-rgb) / 15%); border-radius: 999px; background: rgb(var(--accent-rgb) / 5%); color: var(--text); font: 700 .53rem/1 var(--sans); white-space: nowrap; cursor: pointer; transition: border-color 140ms ease, background 140ms ease, color 140ms ease; }
+    .network-tool::before { width: .3rem; height: .3rem; flex: 0 0 .3rem; border-radius: 50%; background: var(--accent); content: ""; box-shadow: 0 0 7px rgb(var(--accent-rgb) / 42%); }
+    .network-tool:hover, .network-tool:focus-visible, .network-tool[aria-pressed="true"] { border-color: var(--accent); background: var(--surface-raised); color: var(--accent-light); }
+    .network-tool:focus-visible { outline: 2px solid var(--accent-light); outline-offset: 2px; }
+    .network-info { padding: .6rem .7rem; border: 1px solid rgb(var(--accent-light-rgb) / 14%); border-radius: .7rem; background: rgb(var(--accent-rgb) / 4%); }
+    .network-info-title { margin: 0; color: var(--accent-light); font-size: .61rem; font-weight: 800; }
+    .network-info-copy { margin: .25rem 0 0; color: var(--muted); font-size: .58rem; line-height: 1.45; }
+    .network-example { margin-top: .45rem; padding-top: .4rem; border-top: 1px solid var(--line); }
+    .network-example-label { margin: 0; color: var(--text); font-size: .55rem; font-weight: 800; }
+    .network-example-copy { margin: .2rem 0 0; color: var(--muted); font-size: .57rem; line-height: 1.45; }
+    @keyframes neural-flow { to { stroke-dashoffset: -84; } }
+    @keyframes neural-pulse { 0%, 100% { transform: scale(.85); opacity: .72; } 50% { transform: scale(1.28); opacity: 1; } }
+    @keyframes neural-orbit { to { transform: rotate(360deg); } }
+    @keyframes network-icon-spin { to { transform: rotate(360deg); } }
+    .section { padding-block: clamp(5rem, 9vw, 7.5rem); }
+    .section-heading { max-width: 700px; margin: 0 auto 2.5rem; text-align: center; }
+    .section-heading .eyebrow { position: relative; padding-bottom: .65rem; }
+    .section-heading .eyebrow::after {
+      position: absolute; right: 50%; bottom: 0; width: 2rem; height: 2px;
+      border-radius: 999px; background: var(--accent); content: ""; transform: translateX(50%);
+    }
+    .section-heading h2 { margin-bottom: .85rem; font-size: clamp(2.5rem, 5vw, 4.2rem); line-height: 1.02; }
+    .section-heading > p:last-child { max-width: 580px; margin: 0 auto; color: var(--muted); }
+    .about-section { border-top: 1px solid var(--line); }
+    .about-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(350px, .82fr);
+      grid-template-rows: auto 1fr; grid-template-areas: "heading heading" "copy profile";
+      align-items: start; column-gap: clamp(2.5rem, 7vw, 6rem);
+    }
+    .about-grid > .section-heading { grid-area: heading; }
+    .about-copy { max-width: 660px; color: var(--muted); font-size: 1.02rem; }
+    .about-grid > .about-copy { grid-area: copy; }
+    .about-copy p { margin-bottom: 1rem; }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .about-grid > .profile-details {
+      grid-area: profile; align-self: start; padding-left: clamp(1.5rem, 4vw, 3rem);
+      border-left: 1px solid var(--line);
+    }
+    .profile-card {
+      display: grid; justify-items: start; gap: 1.5rem;
+    }
+    .profile-photo-frame {
+      position: relative; display: grid; width: 112px; height: 112px; min-width: 112px; flex: 0 0 112px; place-items: center; justify-self: start;
+      border-radius: 50%; background: conic-gradient(from 25deg, var(--accent-dark), var(--accent), var(--accent-light), var(--accent-strong), var(--accent-dark));
+      animation: portrait-float 5s ease-in-out infinite;
+    }
+    .profile-photo-frame::before { position: absolute; inset: -7px; border: 1px solid rgb(var(--accent-rgb) / 34%); border-radius: 50%; content: ""; }
+    .profile-photo { display: block; width: 104px; height: 104px; flex: 0 0 104px; border: 3px solid var(--surface); border-radius: 50%; object-fit: cover; object-position: center 30%; }
+    @keyframes portrait-float {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-8px) rotate(1deg); }
+    }
+    .profile-details { display: grid; gap: .85rem; }
+    .profile-facts { display: grid; width: 100%; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; margin: 0; }
+    .profile-facts div { min-height: 0; padding: 0; border: 0; border-radius: 0; background: transparent; text-align: left; }
+    .profile-facts dt { margin-bottom: .35rem; color: var(--accent-light); font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .profile-facts dd { margin: 0; color: var(--text); font-size: .86rem; font-weight: 650; line-height: 1.55; }
+    .soft-skills { padding: 1.2rem 0 0; border-top: 1px solid var(--line); text-align: left; }
+    .soft-skills h3 { margin-bottom: .8rem; color: var(--accent-light); font-size: .72rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .soft-skill-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; }
+    .soft-skill-list li {
+      display: flex; min-height: 4.5rem; flex-direction: column; align-items: center; justify-content: center;
+      gap: .35rem; padding: .4rem .25rem; border: 1px solid rgb(var(--accent-light-rgb) / 19%);
+      border-radius: .6rem; color: #d2e3e1; font-size: .72rem; font-weight: 650; text-align: center;
+      transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease;
+    }
+    .soft-skill-list li:hover { transform: translateY(-2px); border-color: rgb(var(--accent-rgb) / 52%); background: rgb(var(--accent-wash-rgb) / 18%); }
+    .soft-skill-list svg { width: 1.15rem; height: 1.15rem; color: var(--accent-light); }
+    .skills-section { background: linear-gradient(180deg, rgb(var(--accent-wash-rgb) / 12%), transparent 90%); }
+    .skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 2.5vw, 2rem); }
+    .skill-card {
+      padding: 1.15rem; border: 1px solid var(--line); border-radius: 1rem;
+      background: linear-gradient(145deg, var(--surface-raised), var(--surface));
+    }
+    .skill-card h3 { margin-bottom: .7rem; color: var(--accent-light); font-size: .72rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .skill-tags {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 90px)); justify-content: start;
+      gap: .55rem; margin: 0; padding: 0; list-style: none;
+    }
+    .skill-tags li {
+      display: flex; min-height: 92px; flex-direction: column; align-items: center; justify-content: center;
+      gap: .4rem; padding: .5rem .3rem; border: 1px solid rgb(255 255 255 / 15%);
+      border-radius: .6rem; background: var(--surface-raised); color: #d2e3e1;
+      font-size: .73rem; font-weight: 650; line-height: 1.3; text-align: center;
+    }
+    .skill-logo { display: block; width: 2.45rem; height: 2.45rem; padding: .35rem; border-radius: .45rem; background: #f4f3f5; object-fit: contain; }
+    .skill-logo.logo-pandas, .skill-logo.logo-numpy { padding: .35rem; }
+    svg.skill-logo { fill: none; color: var(--accent-light); stroke: currentColor; stroke-width: 1.8; }
+    .soft-skill-list .skill-logo { width: 1.15rem; height: 1.15rem; padding: 0; background: transparent; }
+    .skill-tags li:hover { border-color: rgb(var(--accent-rgb) / 52%); background: rgb(var(--accent-wash-rgb) / 18%); }
+    .project-tags li {
+      padding: .33rem .58rem; border: 1px solid rgb(var(--accent-light-rgb) / 17%); border-radius: 999px;
+      background: rgb(var(--accent-wash-rgb) / 18%); color: #d2e3e1; font-size: .7rem; font-weight: 650;
+    }
+    .projects-section { border-top: 1px solid var(--line); }
+    .project-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+    .project-card + .project-card { position: relative; }
+    .project-card + .project-card::before { position: absolute; top: -1.05rem; right: 0; left: 0; border-top: 1px dashed rgb(var(--accent-rgb) / 45%); box-shadow: 0 0 6px rgb(var(--accent-rgb) / 20%); content: ""; }
+    .project-card {
+      overflow: hidden; border: 1px solid var(--line); border-radius: 1rem;
+      background: var(--surface);
+      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+    }
+    .project-card:hover, .project-card:focus-within {
+      transform: translateY(-4px); border-color: rgb(var(--accent-rgb) / 62%);
+      background: radial-gradient(ellipse at 50% 0%, rgb(var(--accent-rgb) / 16%), transparent 66%), var(--surface-raised);
+      box-shadow: 0 0 34px rgb(var(--accent-rgb) / 13%), 0 16px 38px rgb(0 0 0 / 24%);
+    }
+    .project-preview { margin: 0; padding: clamp(.5rem, 1.5vw, 1rem); border-bottom: 1px solid var(--line); background: var(--background); text-align: center; }
+    .project-image { display: block; width: 100%; height: auto; max-height: none; margin-inline: auto; background: var(--background); object-fit: contain; object-position: center; }
+    .project-content { display: flex; flex-direction: column; padding: clamp(1.25rem, 3vw, 1.8rem); }
+    .project-kicker { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+    .project-index { color: var(--accent-light); font: 1rem var(--serif); }
+    .project-kind { color: var(--muted); font-size: .68rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .project-content h3 { margin-bottom: .6rem; font: 500 clamp(1.45rem, 3vw, 1.9rem)/1.1 var(--serif); letter-spacing: -.03em; }
+    .project-content > p { margin-bottom: 1rem; color: var(--muted); font-size: .9rem; }
+    .project-stat { display: flex; align-items: baseline; gap: .5rem; margin: auto 0 1rem; }
+    .project-stat strong { color: var(--accent-light); font: 1.3rem var(--serif); }
+    .project-stat span { color: var(--muted); font-size: .76rem; }
+    .project-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.15rem; padding: 0; list-style: none; }
+    .project-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+    .project-link { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; gap: .45rem; padding: .55rem .85rem; border: 1px solid var(--line); border-radius: .65rem; color: var(--accent-light); font-size: .8rem; font-weight: 750; text-decoration: none; transition: transform 180ms ease, border-color 180ms ease, background 180ms ease, box-shadow 180ms ease; }
+    .project-link:hover, .project-link:focus-visible { transform: translateY(-2px); border-color: var(--accent); background: var(--surface-raised); box-shadow: 0 0 18px rgb(var(--accent-rgb) / 15%); }
+    .project-link.primary { border-color: var(--accent); background: linear-gradient(120deg, var(--button-start), var(--button-end)); color: var(--button-text); }
+    .project-link.primary:hover, .project-link.primary:focus-visible { border-color: var(--accent-light); background: linear-gradient(120deg, var(--button-start), var(--button-hover-end)); box-shadow: 0 6px 22px rgb(var(--accent-rgb) / 25%); }
+    .journey-section { border-top: 1px solid var(--line); }
+    .journey-section .section-heading { margin-inline: auto; text-align: center; }
+    .journey-section .section-heading > p:last-child { margin-inline: auto; }
+    .journey-timeline { position: relative; max-width: 980px; margin: 0 auto; padding: .5rem 0 0; list-style: none; }
+    .journey-timeline::before {
+      position: absolute; top: .8rem; bottom: 1.65rem; left: 7px; width: 1px;
+      background: linear-gradient(var(--accent), rgb(var(--accent-rgb) / 20%)); content: "";
+    }
+    .journey-item {
+      position: relative; display: grid; grid-template-columns: minmax(150px, .55fr) minmax(0, 1.45fr);
+      gap: 1.75rem; padding: 0 0 1.75rem 2rem;
+    }
+    .journey-item:last-child { padding-bottom: 0; }
+    .journey-item::before {
+      position: absolute; top: .35rem; left: 1px; width: 13px; height: 13px;
+      border: 2px solid var(--accent); border-radius: 50%; background: var(--background);
+      box-shadow: 0 0 0 4px rgb(var(--accent-rgb) / 12%); content: "";
+    }
+    .journey-item.is-current::before {
+      background: var(--accent); animation: journey-pulse 1.7s ease-out infinite;
+    }
+    @keyframes journey-pulse {
+      0% { box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / 48%); }
+      70%, 100% { box-shadow: 0 0 0 9px rgb(var(--accent-rgb) / 0%); }
+    }
+    .journey-date { color: var(--accent-light); font-size: .87rem; font-weight: 750; }
+    .journey-item h3 { margin: 0 0 .35rem; font-size: 1.05rem; font-weight: 750; }
+    .journey-item p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .certificates-section { border-top: 1px solid var(--line); background: linear-gradient(180deg, transparent, rgb(var(--accent-wash-rgb) / 10%)); }
+    .certificate-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+    .certificate-card {
+      position: relative; display: flex; min-height: 260px; flex-direction: column; align-items: flex-start;
+      padding: 1.25rem; border: 1px solid var(--line); border-radius: .9rem;
+      background: radial-gradient(ellipse at 50% 0%, rgb(var(--accent-rgb) / 8%), transparent 58%), var(--surface);
+      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+    }
+    .certificate-card:hover, .certificate-card:focus-within {
+      transform: translateY(-4px); border-color: rgb(var(--accent-rgb) / 62%);
+      background: radial-gradient(ellipse at 50% 0%, rgb(var(--accent-rgb) / 19%), transparent 66%), var(--surface-raised);
+      box-shadow: 0 0 34px rgb(var(--accent-rgb) / 13%), 0 16px 38px rgb(0 0 0 / 24%);
+    }
+    .certificate-provider { margin-bottom: .9rem; color: var(--accent-light); font-size: .7rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .certificate-card h3 { margin-bottom: .7rem; font: 500 1.22rem/1.25 var(--serif); }
+    .certificate-card p { margin-bottom: 1.2rem; color: var(--muted); font-size: .79rem; }
+    .certificate-card .certificate-code { overflow-wrap: anywhere; font-size: .7rem; }
+    .certificate-code code { color: var(--accent-light); }
+    .certificate-links { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: auto; }
+    .certificate-links a { color: var(--accent-light); font-size: .76rem; font-weight: 750; text-decoration: none; }
+    .certificate-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .contact-section { border-top: 1px solid var(--line); background: radial-gradient(ellipse at 50% 100%, rgb(var(--accent-wash-rgb) / 25%), transparent 65%); }
+    .contact-inner { padding-block: 1rem 2rem; }
+    .contact-inner .section-heading { margin-inline: auto; text-align: center; }
+    .contact-inner .section-heading > p:last-child { margin-inline: auto; }
+    .contact-links { display: grid; justify-items: center; gap: .7rem; }
+    .contact-secondary-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; }
+    .contact-links .email-button { gap: .4rem; }
+    .email-address { color: var(--button-text); font-size: .8rem; font-weight: 700; }
+    .footer { padding-block: 1.5rem; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: .78rem; }
+    .footer-inner p { margin: 0; }
+    .back-top { color: var(--accent-light); font-weight: 700; text-decoration: none; }
+
+    @media (max-width: 850px) {
+      .shell { width: min(var(--width), calc(100% - 2.5rem)); }
+      .header-inner { gap: 1rem; }
+      .nav { gap: .6rem; }
+      .nav a { font-size: .72rem; }
+      .hero { grid-template-columns: minmax(0, 1fr) minmax(250px, .8fr); gap: 2rem; }
+      .hero-art { min-height: 350px; }
+      .profile-card { gap: 1.2rem; }
+      .certificate-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .about-grid { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "heading" "profile" "copy"; row-gap: 2rem; }
+      .about-grid > .section-heading { margin-bottom: 0; }
+      .about-grid > .profile-details { width: min(100%, 440px); justify-self: center; padding: 2rem 0 0; border-top: 1px solid var(--line); border-left: 0; }
+      .journey-item { grid-template-columns: minmax(125px, .55fr) minmax(0, 1.45fr); gap: 1.1rem; }
+      .skills-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .header-inner { flex-wrap: wrap; min-height: auto; padding-block: .8rem; }
+      .wordmark { margin-right: auto; font-size: .82rem; }
+      .header-inner nav { order: 3; width: 100%; }
+      .header-controls { order: 2; }
+      .language-switch { order: 2; }
+      .nav { width: 100%; justify-content: space-between; gap: .55rem; }
+      .nav a { font-size: .73rem; }
+    }
+    @media (max-width: 620px) {
+      .shell { width: min(var(--width), calc(100% - 2rem)); }
+      .hero { min-height: auto; grid-template-columns: 1fr; gap: 2.5rem; padding-block: 5rem 4rem; }
+      .hero-text { max-width: 620px; }
+      .hero-art { width: min(100%, 430px); min-height: 330px; justify-self: center; }
+      .about-grid { grid-template-columns: 1fr; }
+      .profile-card { width: min(100%, 440px); }
+      .skills-grid { grid-template-columns: 1fr; }
+      .journey-item { grid-template-columns: 1fr; gap: .25rem; padding-bottom: 1.5rem; }
+      .project-content { min-height: auto; }
+    }
+    @media (max-width: 420px) {
+      .nav { flex-wrap: wrap; justify-content: flex-start; column-gap: .9rem; }
+      h1 { font-size: clamp(3.25rem, 15vw, 4rem); }
+      .actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .button { padding-inline: .65rem; font-size: .75rem; }
+      .hero-eyebrow { gap: .4rem; font-size: .62rem; letter-spacing: .1em; white-space: nowrap; }
+      .theme-picker summary > [data-i18n="themeLabel"] { display: none; }
+      .theme-options { position: fixed; top: 3.75rem; right: .75rem; width: min(13.5rem, calc(100vw - 2rem)); }
+      .skills-grid, .certificate-grid { grid-template-columns: 1fr; }
+      .skill-card { min-height: auto; }
+      .certificate-card { min-height: 225px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#conteudo" data-i18n="skip">Pular para o conteúdo</a>
+  <header class="header" id="topo">
+    <div class="shell header-inner">
+      <a class="wordmark" href="#topo" aria-label="Leonardo Lins, início">
+        <span class="mark" aria-hidden="true"><svg class="brand-icon" viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="16" rx="13" ry="5.6" stroke="var(--accent)" stroke-width="1.7"/><ellipse cx="16" cy="16" rx="13" ry="5.6" stroke="var(--accent-light)" stroke-width="1.7" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5.6" stroke="var(--text)" stroke-width="1.7" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="2.5" fill="var(--accent)"/></svg></span><span>Leonardo Lins</span>
+      </a>
+      <nav aria-label="Navegação principal" data-i18n-aria="navLabel">
+        <ul class="nav">
+          <li><a href="#topo" data-i18n="navHome">Início</a></li>
+          <li><a href="#sobre" data-i18n="navAbout">Sobre</a></li>
+          <li><a href="#competencias" data-i18n="navSkills">Competências</a></li>
+          <li><a href="#projetos" data-i18n="navProjects">Projetos</a></li>
+          <li><a href="#trajetoria" data-i18n="navJourney">Trajetória</a></li>
+          <li><a href="#certificados" data-i18n="navCertificates">Certificados</a></li>
+          <li><a href="#contato" data-i18n="navContact">Contato</a></li>
+        </ul>
+      </nav>
+      <div class="header-controls">
+        <details class="theme-picker">
+          <summary data-i18n-aria="themePickerLabel" aria-label="Escolher paleta de cores"><span class="theme-current-swatch" aria-hidden="true"></span><span data-i18n="themeLabel">Tema</span></summary>
+          <div class="theme-options" role="group" data-i18n-aria="themeOptionsLabel" aria-label="Opções de paleta">
+            <button class="theme-option" type="button" data-theme-option="teal" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span data-i18n="themeTeal">Azul-petróleo e ciano</span></button>
+            <button class="theme-option" type="button" data-theme-option="blue" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span data-i18n="themeBlue">Azul royal e ciano</span></button>
+            <button class="theme-option" type="button" data-theme-option="violet" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span data-i18n="themeViolet">Violeta e lavanda</span></button>
+            <button class="theme-option" type="button" data-theme-option="emerald" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span data-i18n="themeEmerald">Esmeralda e lima</span></button>
+            <button class="theme-option" type="button" data-theme-option="red" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span data-i18n="themeRed">Vermelho e coral</span></button>
+          </div>
+        </details>
+        <div class="language-switch" role="group" aria-label="Idioma / Language">
+          <button class="language-option" type="button" data-language="pt" aria-label="Português" aria-pressed="true">PT</button>
+          <button class="language-option" type="button" data-language="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section class="shell hero" aria-labelledby="hero-title">
+      <div class="hero-text">
+        <p class="eyebrow hero-eyebrow"><span class="eyebrow-pulse" aria-hidden="true"></span><span data-i18n="heroEyebrowField">Ciência de Dados</span><span class="hero-eyebrow-line" aria-hidden="true"></span><span data-i18n="heroEyebrowSchool">UniCEUB</span><span class="eyebrow-pulse" aria-hidden="true"></span></p>
+        <h1 id="hero-title">Leonardo<br><span>Lins.</span></h1>
+        <p class="hero-copy" data-i18n="heroCopy">Transformo curiosidade em perguntas, dados em descobertas e análises em histórias que fazem sentido.</p>
+        <div class="actions" aria-label="Links principais" data-i18n-aria="heroLinksLabel">
+          <a class="button" href="https://github.com/LeonardoLinsAbreu" target="_blank" rel="noopener noreferrer"><img class="button-icon github-icon" src="assets/tool-icons/github.svg" alt="" aria-hidden="true">GitHub</a>
+          <a class="button" href="https://www.linkedin.com/in/leonardo-lins-de-abreu-borges-93074a376" target="_blank" rel="noopener noreferrer"><svg class="button-icon" aria-hidden="true"><use href="assets/tool-icons/portfolio-icons.svg?v=3#linkedin"></use></svg>LinkedIn</a>
+          <a class="button" href="assets/Curriculo_Leonardo_Lins.pdf" download><span data-i18n="downloadCv">Baixar currículo</span><span aria-hidden="true">↓</span></a>
+          <a class="button primary" href="#contato"><svg class="button-icon" aria-hidden="true"><use href="assets/tool-icons/portfolio-icons.svg?v=3#email"></use></svg><span data-i18n="contactMe">Entre em contato</span></a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="network-panel">
+          <div class="network-topbar">
+            <span class="network-brand">
+              <span class="network-mark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 5.5 10 3l5 3v7l-5 4-5-3.5v-8ZM5 5.5l5 3m5-.5-5 .5m0 0v5.5" stroke="currentColor" stroke-width="1.3"/><circle cx="5" cy="5.5" r="1.5" fill="currentColor"/><circle cx="10" cy="3" r="1.5" fill="currentColor"/><circle cx="15" cy="6" r="1.5" fill="currentColor"/><circle cx="10" cy="8.5" r="1.5" fill="currentColor"/><circle cx="10" cy="14" r="1.5" fill="currentColor"/></svg></span>
+              <span data-i18n="networkBrand">ECOSSISTEMA DE DADOS</span>
+            </span>
+            <span class="network-chip" data-i18n="networkChip">REDE NEURAL</span>
+          </div>
+          <div class="network-heading">
+            <div>
+              <p class="network-kicker" data-i18n="networkKicker">Rede neural de dados</p>
+              <h2 class="network-title" data-i18n="networkTitle">Ferramentas em conexão</h2>
+            </div>
+          </div>
+          <div class="network-layer-labels">
+            <span data-i18n="networkLayerTools">Ferramentas</span>
+            <span data-i18n="networkLayerModels">Modelos</span>
+            <span data-i18n="networkLayerInsights">Insights</span>
+          </div>
+          <div class="neural-graph">
+            <svg viewBox="0 0 480 240" fill="none" preserveAspectRatio="none" aria-hidden="true">
+              <g class="neural-links">
+                <path d="M48 48C122 48 166 28 240 28M48 48C122 48 166 74 240 74M48 48C122 48 166 120 240 120M48 48C122 48 166 166 240 166M48 48C122 48 166 212 240 212M48 96C122 96 166 28 240 28M48 96C122 96 166 74 240 74M48 96C122 96 166 120 240 120M48 96C122 96 166 166 240 166M48 96C122 96 166 212 240 212"/>
+                <path d="M48 144C122 144 166 28 240 28M48 144C122 144 166 74 240 74M48 144C122 144 166 120 240 120M48 144C122 144 166 166 240 166M48 144C122 144 166 212 240 212M48 192C122 192 166 28 240 28M48 192C122 192 166 74 240 74M48 192C122 192 166 120 240 120M48 192C122 192 166 166 240 166M48 192C122 192 166 212 240 212"/>
+                <path d="M240 28C314 28 358 54 432 54M240 28C314 28 358 120 432 120M240 28C314 28 358 186 432 186M240 74C314 74 358 54 432 54M240 74C314 74 358 120 432 120M240 74C314 74 358 186 432 186M240 120C314 120 358 54 432 54M240 120C314 120 358 120 432 120M240 120C314 120 358 186 432 186M240 166C314 166 358 54 432 54M240 166C314 166 358 120 432 120M240 166C314 166 358 186 432 186M240 212C314 212 358 54 432 54M240 212C314 212 358 120 432 120M240 212C314 212 358 186 432 186"/>
+              </g>
+              <g class="neural-flow">
+                <path data-network-path="python" d="M48 48C122 48 166 74 240 74"/>
+                <path data-network-path="pandas" d="M48 96C122 96 166 120 240 120"/>
+                <path data-network-path="excel" d="M48 144C122 144 166 166 240 166"/>
+                <path data-network-path="sql" d="M48 192C122 192 166 212 240 212"/>
+                <path data-network-path="powerbi" d="M240 28C314 28 358 54 432 54"/>
+                <path data-network-path="machineLearning" d="M240 120C314 120 358 120 432 120"/>
+                <path d="M240 166C314 166 358 186 432 186"/>
+              </g>
+              <g class="neural-neuron is-active" data-network-node="python"><circle class="neural-halo" cx="48" cy="48" r="13"/><circle class="neural-node" cx="48" cy="48" r="6"/></g>
+              <g class="neural-neuron" data-network-node="pandas"><circle class="neural-halo" cx="48" cy="96" r="13"/><circle class="neural-node" cx="48" cy="96" r="6"/></g>
+              <g class="neural-neuron is-active" data-network-node="excel"><circle class="neural-halo" cx="48" cy="144" r="13"/><circle class="neural-node" cx="48" cy="144" r="6"/></g>
+              <g class="neural-neuron" data-network-node="sql"><circle class="neural-halo" cx="48" cy="192" r="13"/><circle class="neural-node" cx="48" cy="192" r="6"/></g>
+              <g class="neural-neuron"><circle class="neural-halo" cx="240" cy="28" r="14"/><circle class="neural-node" cx="240" cy="28" r="7"/></g>
+              <g class="neural-neuron is-active"><circle class="neural-halo" cx="240" cy="74" r="14"/><circle class="neural-node" cx="240" cy="74" r="7"/></g>
+              <g class="neural-neuron"><circle class="neural-halo" cx="240" cy="166" r="14"/><circle class="neural-node" cx="240" cy="166" r="7"/></g>
+              <g class="neural-neuron is-active"><circle class="neural-halo" cx="240" cy="212" r="14"/><circle class="neural-node" cx="240" cy="212" r="7"/></g>
+              <g class="neural-neuron is-active" data-network-node="powerbi"><circle class="neural-halo" cx="432" cy="54" r="13"/><circle class="neural-node" cx="432" cy="54" r="6"/></g>
+              <g class="neural-neuron"><circle class="neural-halo" cx="432" cy="120" r="13"/><circle class="neural-node" cx="432" cy="120" r="6"/></g>
+              <g class="neural-neuron is-active"><circle class="neural-halo" cx="432" cy="186" r="13"/><circle class="neural-node" cx="432" cy="186" r="6"/></g>
+            </svg>
+            <div class="network-core" data-network-node="machineLearning">
+              <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><ellipse cx="16" cy="16" rx="13" ry="5.6" stroke="var(--accent)" stroke-width="1.7"/><ellipse cx="16" cy="16" rx="13" ry="5.6" stroke="var(--accent-light)" stroke-width="1.7" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5.6" stroke="var(--text)" stroke-width="1.7" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="2.5" fill="var(--accent)"/></svg>
+            </div>
+          </div>
+          <div class="network-tools" role="group" data-i18n-aria="networkToolsLabel">
+            <button class="network-tool" type="button" data-network-tool="python" aria-pressed="false">Python</button>
+            <button class="network-tool" type="button" data-network-tool="pandas" aria-pressed="false">Pandas</button>
+            <button class="network-tool" type="button" data-network-tool="excel" aria-pressed="false">Excel</button>
+            <button class="network-tool" type="button" data-network-tool="powerbi" aria-pressed="false">Power BI</button>
+            <button class="network-tool" type="button" data-network-tool="machineLearning" aria-pressed="false" data-i18n="networkToolMl">Machine Learning</button>
+            <button class="network-tool" type="button" data-network-tool="sql" aria-pressed="false">SQL</button>
+          </div>
+          <div class="network-info" aria-live="polite" aria-atomic="true">
+            <p class="network-info-title" data-i18n="networkInfoTitle">Explore a rede</p>
+            <p class="network-info-copy" data-i18n="networkInfoIntro">Selecione uma ferramenta para entender o conceito e ver um exemplo hipotético.</p>
+            <div class="network-example" hidden>
+              <p class="network-example-label" data-i18n="networkExampleLabel">Exemplo hipotético</p>
+              <p class="network-example-copy"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about-section" id="sobre" aria-labelledby="about-title">
+      <div class="shell">
+        <div class="about-grid">
+          <div class="section-heading">
+            <p class="eyebrow"><span class="eyebrow-pulse" aria-hidden="true"></span><span data-i18n="aboutEyebrow">Um pouco sobre mim</span><span class="eyebrow-pulse" aria-hidden="true"></span></p>
+            <h2 id="about-title"><span data-i18n="aboutTitleStart">Curiosidade que vira</span> <span class="accent-text" data-i18n="aboutTitleAccent">conhecimento.</span></h2>
+          </div>
+          <div class="about-copy">
+            <p data-i18n="aboutParagraph1">Sou estudante de Ciência de Dados e Machine Learning no Centro Universitário de Brasília (UniCEUB), com formação anterior em Marketing (Digital e Data Science). Gosto de explorar como os dados podem ajudar a entender problemas e apoiar decisões.</p>
+            <p data-i18n="aboutParagraph2">Nos meus projetos, trabalho com Python para preparar e analisar bases e com Power BI para construir dashboards interativos. Também participo da comunidade acadêmica no CATECH, colaborando com comunicação e iniciativas de tecnologia.</p>
+            <p data-i18n="aboutParagraph3">Meu objetivo é continuar aprendendo, construir projetos com intenção e comunicar os resultados de forma clara.</p>
+            <section class="soft-skills" aria-labelledby="soft-skills-title">
+              <h3 id="soft-skills-title" data-i18n="softSkillsTitle">Soft Skills</h3>
+              <ul class="soft-skill-list">
+                <li><svg class="skill-logo" aria-hidden="true"><use href="assets/tool-icons/portfolio-icons.svg?v=2#communication"></use></svg><span data-i18n="softCommunicative">Comunicativo</span></li>
+                <li><svg class="skill-logo" aria-hidden="true"><use href="assets/tool-icons/portfolio-icons.svg?v=2#collaboration"></use></svg><span data-i18n="softCollaborative">Colaborativo</span></li>
+                <li><svg class="skill-logo" aria-hidden="true"><use href="assets/tool-icons/portfolio-icons.svg?v=2#proactive"></use></svg><span data-i18n="softProactive">Proativo</span></li>
+                <li><svg class="skill-logo" aria-hidden="true"><use href="assets/tool-icons/portfolio-icons.svg?v=2#adaptability"></use></svg><span data-i18n="softAdaptable">Adaptável</span></li>
+                <li><svg class="skill-logo" aria-hidden="true"><use href="assets/tool-icons/portfolio-icons.svg?v=2#resilience"></use></svg><span data-i18n="softResilient">Resiliente</span></li>
+              </ul>
+            </section>
+          </div>
+          <div class="profile-details">
+            <div class="profile-card">
+              <div class="profile-photo-frame"><img class="profile-photo" src="assets/leonardo-lins.jpg" alt="Retrato de Leonardo Lins" data-i18n-alt="profileAlt" width="148" height="148"></div>
+              <dl class="profile-facts">
+                <div><dt data-i18n="profileEducationLabel">Formação</dt><dd data-i18n="profileEducation">Ciência de Dados e Machine Learning · UniCEUB<br>2026 - 2029<br><br>Marketing (Digital e Data Science) · UniCEUB<br>2023 - 2024</dd></div>
+                <div><dt data-i18n="profileLanguagesLabel">Idiomas</dt><dd data-i18n="profileLanguages">Português (nativo)<br>Inglês (intermediário · B1)</dd></div>
+                <div><dt data-i18n="profileFocusLabel">Foco</dt><dd data-i18n="profileFocus">Análise · BI · Machine Learning</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section skills-section" id="competencias" aria-labelledby="skills-title">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="eyebrow-pulse" aria-hidden="true"></span><span data-i18n="skillsEyebrow">Ferramentas e conhecimentos</span><span class="eyebrow-pulse" aria-hidden="true"></span></p>
+          <h2 id="skills-title"><span data-i18n="skillsTitleStart">Meu espaço de</span> <span class="accent-text" data-i18n="skillsTitleAccent">exploração.</span></h2>
+          <p data-i18n="skillsIntro">Competências que venho praticando nos estudos e projetos — e outras que continuo desenvolvendo.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card"><h3 data-i18n="skillDataTitle">Análise de dados</h3><ul class="skill-tags">
+            <li><img class="skill-logo" src="assets/tool-icons/python.svg" alt="" loading="lazy">Python</li>
+            <li><img class="skill-logo logo-pandas" src="assets/tool-icons/pandas.svg" alt="" loading="lazy">Pandas</li>
+            <li><img class="skill-logo logo-numpy" src="assets/tool-icons/numpy.svg" alt="" loading="lazy">NumPy</li>
+            <li><img class="skill-logo" src="assets/tool-icons/jupyter.svg" alt="" loading="lazy">Jupyter</li>
+          </ul></article>
+          <article class="skill-card"><h3 data-i18n="skillBiTitle">Visualização e BI</h3><ul class="skill-tags">
+            <li><svg class="skill-logo" aria-hidden="true"><use href="assets/tool-icons/portfolio-icons.svg?v=2#powerbi"></use></svg>Power BI</li>
+            <li><svg class="skill-logo" aria-hidden="true"><use href="assets/tool-icons/portfolio-icons.svg?v=2#powerquery"></use></svg>Power Query</li>
+            <li><svg class="skill-logo" aria-hidden="true"><use href="assets/tool-icons/portfolio-icons.svg?v=2#dax"></use></svg>DAX</li>
+            <li><img class="skill-logo" src="assets/tool-icons/matplotlib.svg" alt="" loading="lazy">Matplotlib</li>
+            <li><svg class="skill-logo" aria-hidden="true"><use href="assets/tool-icons/portfolio-icons.svg?v=2#seaborn"></use></svg>Seaborn</li>
+          </ul></article>
+          <article class="skill-card"><h3 data-i18n="skillWorkflowTitle">Planilhas e versionamento</h3><ul class="skill-tags">
+            <li><svg class="skill-logo" aria-hidden="true"><use href="assets/tool-icons/portfolio-icons.svg?v=2#excel"></use></svg>Excel</li>
+            <li><img class="skill-logo" src="assets/tool-icons/git.svg" alt="" loading="lazy">Git</li>
+            <li><img class="skill-logo" src="assets/tool-icons/github.svg" alt="" loading="lazy">GitHub</li>
+          </ul></article>
+          <article class="skill-card"><h3 data-i18n="skillLearningTitle">Aprendendo</h3><ul class="skill-tags">
+            <li><svg class="skill-logo" aria-hidden="true"><use href="assets/tool-icons/portfolio-icons.svg?v=2#sql"></use></svg>SQL</li>
+            <li><svg class="skill-logo" aria-hidden="true"><use href="assets/tool-icons/portfolio-icons.svg?v=2#machinelearning"></use></svg>Machine Learning</li>
+          </ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section projects-section" id="projetos" aria-labelledby="projects-title">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="eyebrow-pulse" aria-hidden="true"></span><span data-i18n="projectsEyebrow">Projetos em destaque</span><span class="eyebrow-pulse" aria-hidden="true"></span></p>
+          <h2 id="projects-title"><span data-i18n="projectsTitleStart">Perguntas diferentes,</span> <span class="accent-text" data-i18n="projectsTitleAccent">dados reais.</span></h2>
+          <p data-i18n="projectsIntro">Uma primeira olhada nos projetos que conectam preparação, análise e visualização.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <figure class="project-preview"><img class="project-image" src="assets/projeto-f1.png" alt="Dashboard de análise de pilotos da Fórmula 1" data-i18n-alt="f1ImageAlt" loading="lazy" width="1532" height="860"></figure>
+            <div class="project-content">
+              <div class="project-kicker"><span class="project-index">01</span><span class="project-kind">Power BI · F1</span></div>
+              <h3 data-i18n="f1Title">Fórmula 1 — análise histórica</h3>
+              <p data-i18n="f1Description">Dashboard interativo com temporadas de 1950 a 2024. Explora campeonatos, compara pilotos e acompanha resultados e ritmo volta a volta.</p>
+              <div class="project-stat"><strong>1950–2024</strong><span data-i18n="f1Stat">temporadas analisadas</span></div>
+              <ul class="project-tags"><li>Power Query</li><li data-i18n="tagModeling">Modelagem</li><li>DAX</li></ul>
+              <div class="project-actions">
+                <a class="project-link primary" href="formula-1.html?lang=pt&amp;theme=teal" data-project-page="formula-1.html" target="_blank" rel="noopener noreferrer"><span data-i18n="projectPreview">Ver apresentação do projeto</span><span aria-hidden="true">↗</span></a>
+                <a class="project-link" href="https://github.com/LeonardoLinsAbreu/Projeto_F1_Analises" target="_blank" rel="noopener noreferrer"><img class="button-icon github-icon" src="assets/tool-icons/github.svg" alt="" aria-hidden="true"><span data-i18n="openRepository">Abrir repositório no GitHub</span></a>
+              </div>
+            </div>
+          </article>
+          <article class="project-card">
+            <figure class="project-preview"><img class="project-image" src="assets/projeto-steam.png" alt="Dashboard de visão geral do catálogo Steam" data-i18n-alt="steamImageAlt" loading="lazy" width="1432" height="805"></figure>
+            <div class="project-content">
+              <div class="project-kicker"><span class="project-index">02</span><span class="project-kind">Python · Steam</span></div>
+              <h3 data-i18n="steamTitle">Steam — exploração de catálogo</h3>
+              <p data-i18n="steamDescription">Projeto de ETL e análise exploratória em dados de jogos, seguido por um dashboard para investigar lançamentos, preços, gêneros e avaliações.</p>
+              <div class="project-stat"><strong data-i18n="steamCount">124.644</strong><span data-i18n="steamStat">títulos na base analisada</span></div>
+              <ul class="project-tags"><li>Python</li><li>Pandas</li><li>Power BI</li></ul>
+              <div class="project-actions">
+                <a class="project-link primary" href="steam.html?lang=pt&amp;theme=teal" data-project-page="steam.html" target="_blank" rel="noopener noreferrer"><span data-i18n="projectPreview">Ver apresentação do projeto</span><span aria-hidden="true">↗</span></a>
+                <a class="project-link" href="https://github.com/LeonardoLinsAbreu/Projeto_Steam_Analises" target="_blank" rel="noopener noreferrer"><img class="button-icon github-icon" src="assets/tool-icons/github.svg" alt="" aria-hidden="true"><span data-i18n="openRepository">Abrir repositório no GitHub</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section journey-section" id="trajetoria" aria-labelledby="journey-title">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="eyebrow-pulse" aria-hidden="true"></span><span data-i18n="journeyEyebrow">Formação e vivências</span><span class="eyebrow-pulse" aria-hidden="true"></span></p>
+          <h2 id="journey-title"><span data-i18n="journeyTitleStart">Minha</span> <span class="accent-text" data-i18n="journeyTitleAccent">trajetória</span></h2>
+          <p data-i18n="journeyIntro">Os marcos da minha formação e atuação acadêmica, do mais recente ao primeiro.</p>
+        </div>
+        <ol class="journey-timeline">
+          <li class="journey-item">
+            <span class="journey-date" data-i18n="journeyIdeathonDate">Novembro de 2026</span>
+            <div>
+              <h3 data-i18n="journeyIdeathonTitle">Ideathon IA no Modo Harness</h3>
+              <p data-i18n="journeyIdeathonDescription">Apoiei a organização do evento da TalkToMe e do CATECH, fiz a cobertura fotográfica, entrevistei participantes e encaminhei dúvidas das equipes ao mentor responsável pelo desafio.</p>
+            </div>
+          </li>
+          <li class="journey-item is-current">
+            <span class="journey-date" data-i18n="journeyCatechDate">Desde nov. de 2026</span>
+            <div>
+              <h3 data-i18n="journeyCatechTitle">Comunicação e Marketing no CATECH</h3>
+              <p data-i18n="journeyCatechDescription">Membro da Diretoria de Comunicação e Marketing do centro acadêmico dos cursos de tecnologia do CEUB.</p>
+            </div>
+          </li>
+          <li class="journey-item">
+            <span class="journey-date" data-i18n="journeyDataScienceDate">Desde fev. de 2026</span>
+            <div>
+              <h3 data-i18n="journeyDataScienceTitle">Ciência de Dados e Machine Learning</h3>
+              <p data-i18n="journeyDataScienceDescription">Bacharelado · UniCEUB</p>
+            </div>
+          </li>
+          <li class="journey-item">
+            <span class="journey-date" data-i18n="journeyMarketingDate">2023–2024</span>
+            <div>
+              <h3 data-i18n="journeyMarketingTitle">Marketing (Digital e Data Science)</h3>
+              <p data-i18n="journeyMarketingDescription">Tecnólogo · UniCEUB</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section certificates-section" id="certificados" aria-labelledby="certificates-title">
+      <div class="shell">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="eyebrow-pulse" aria-hidden="true"></span><span data-i18n="certificatesEyebrow">Aprendizado contínuo</span><span class="eyebrow-pulse" aria-hidden="true"></span></p>
+          <h2 id="certificates-title"><span data-i18n="certificatesTitleStart">Estudos que viraram</span> <span class="accent-text" data-i18n="certificatesTitleAccent">prática.</span></h2>
+          <p data-i18n="certificatesIntro">Certificados selecionados em dados, Python e visualização. Os PDFs estão disponíveis para consulta.</p>
+        </div>
+        <div class="certificate-grid">
+          <article class="certificate-card">
+            <span class="certificate-provider">Alura · 14h</span>
+            <h3 data-i18n="certMathTitle">Matemática para Data Science: construindo a base</h3>
+            <p data-i18n="certMathDescription">Fundamentos matemáticos aplicados à Ciência de Dados.</p>
+            <div class="certificate-links"><a href="assets/certificado-matematica-data-science.pdf" download data-i18n="downloadCertificate">Baixar certificado ↓</a><a href="https://cursos.alura.com.br/certificate/72831d3a-b443-4142-98f3-70f99ccbf26a" target="_blank" rel="noopener noreferrer" data-i18n="verifyCertificate">Verificar ↗</a></div>
+          </article>
+          <article class="certificate-card">
+            <span class="certificate-provider">Alura · 8h</span>
+            <h3 data-i18n="certFunctionsTitle">Python para Dados: funções, estruturas de dados e exceções</h3>
+            <p data-i18n="certFunctionsDescription">Prática de recursos da linguagem para organizar e tratar dados.</p>
+            <div class="certificate-links"><a href="assets/certificado-python-dados-funcoes.pdf" download data-i18n="downloadCertificate">Baixar certificado ↓</a><a href="https://cursos.alura.com.br/certificate/eebdd941-ad68-4e07-83e3-ba8465144784" target="_blank" rel="noopener noreferrer" data-i18n="verifyCertificate">Verificar ↗</a></div>
+          </article>
+          <article class="certificate-card">
+            <span class="certificate-provider">Alura · 10h</span>
+            <h3 data-i18n="certPythonTitle">Python para Dados: primeiros passos</h3>
+            <p data-i18n="certPythonDescription">Primeiros conceitos de Python aplicados à análise de dados.</p>
+            <div class="certificate-links"><a href="assets/certificado-python-primeiros-passos.pdf" download data-i18n="downloadCertificate">Baixar certificado ↓</a><a href="https://cursos.alura.com.br/user/leonardolins999/course/python-data-science-primeiros-passos/certificate" target="_blank" rel="noopener noreferrer" data-i18n="verifyCertificate">Verificar ↗</a></div>
+          </article>
+          <article class="certificate-card">
+            <span class="certificate-provider">Alura · 4h</span>
+            <h3 data-i18n="certImmersionTitle">Imersão Dados com Python II</h3>
+            <p data-i18n="certImmersionDescription">Participação em uma imersão prática de dados com Python.</p>
+            <div class="certificate-links"><a href="assets/certificado-imersao-python.pdf" download data-i18n="downloadCertificate">Baixar certificado ↓</a><a href="https://cursos.alura.com.br/user/leonardolins999/immersion/certificate/102331" target="_blank" rel="noopener noreferrer" data-i18n="verifyCertificate">Verificar ↗</a></div>
+          </article>
+          <article class="certificate-card">
+            <span class="certificate-provider">ENAP · 25h · 98/100</span>
+            <h3 data-i18n="certPowerBiTitle">Aplicação do Power BI para Aprimoramento da Gestão</h3>
+            <p data-i18n="certPowerBiDescription">Formação em aplicação do Power BI para gestão e análise.</p>
+            <p class="certificate-code"><span data-i18n="validationCodeLabel">Código de validação:</span> <code>3ed578e3-647a-4cb9-b457-81cc02365b9f</code></p>
+            <div class="certificate-links"><a href="assets/certificado-power-bi-enap.pdf" download data-i18n="downloadCertificate">Baixar certificado ↓</a><a href="https://www.escolavirtual.gov.br/documentos/validacao" target="_blank" rel="noopener noreferrer" data-i18n="verifyWithCode">Validar com código ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contato" aria-labelledby="contact-title">
+      <div class="shell contact-inner">
+        <div class="section-heading">
+          <p class="eyebrow"><span class="eyebrow-pulse" aria-hidden="true"></span><span data-i18n="contactEyebrow">Vamos nos conectar</span><span class="eyebrow-pulse" aria-hidden="true"></span></p>
+          <h2 id="contact-title"><span data-i18n="contactTitleStart">Toda boa conversa começa</span> <span class="accent-text" data-i18n="contactTitleAccent">com um oi.</span></h2>
+          <p data-i18n="contactIntro">Fale comigo sobre dados, projetos ou oportunidades de colaboração.</p>
+        </div>
+        <div class="contact-links">
+          <a class="button primary email-button" href="mailto:leonardo.lab999@gmail.com"><svg class="button-icon" aria-hidden="true"><use href="assets/tool-icons/portfolio-icons.svg?v=3#email"></use></svg><span data-i18n="emailMe">E-mail</span><span class="email-address">leonardo.lab999@gmail.com</span></a>
+          <div class="contact-secondary-links">
+            <a class="button" href="https://www.linkedin.com/in/leonardo-lins-de-abreu-borges-93074a376" target="_blank" rel="noopener noreferrer"><svg class="button-icon" aria-hidden="true"><use href="assets/tool-icons/portfolio-icons.svg?v=3#linkedin"></use></svg>LinkedIn</a>
+            <a class="button" href="https://github.com/LeonardoLinsAbreu" target="_blank" rel="noopener noreferrer"><img class="button-icon github-icon" src="assets/tool-icons/github.svg" alt="" aria-hidden="true">GitHub</a>
+            <a class="button" href="assets/Curriculo_Leonardo_Lins.pdf" download><span data-i18n="downloadCv">Baixar currículo</span><span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <p>© Leonardo Lins de Abreu Borges · <span data-i18n="footerLabel">Portfólio de Ciência de Dados</span></p>
+      <a class="back-top" href="#topo" data-i18n="backToTop">Voltar ao início ↑</a>
+    </div>
+  </footer>
+  <img class="touch-cursor" src="assets/atom-cursor.svg" alt="" aria-hidden="true">
+  <script>
+    const translations = {
+      pt: {
+        pageTitle: "Leonardo Lins — Portfólio de Dados",
+        metaDescription: "Portfólio de Leonardo Lins de Abreu Borges: projetos de Ciência de Dados com Python e Power BI.",
+        skip: "Pular para o conteúdo",
+        navLabel: "Navegação principal",
+        themeLabel: "Tema",
+        themePickerLabel: "Escolher paleta de cores",
+        themeOptionsLabel: "Opções de paleta",
+        themeTeal: "Azul-petróleo e ciano",
+        themeBlue: "Azul royal e ciano",
+        themeViolet: "Violeta e lavanda",
+        themeEmerald: "Esmeralda e lima",
+        themeRed: "Vermelho e coral",
+        navHome: "Início",
+        navAbout: "Sobre",
+        navProjects: "Projetos",
+        navSkills: "Competências",
+        navJourney: "Trajetória",
+        navCertificates: "Certificados",
+        navContact: "Contato",
+        heroLinksLabel: "Links principais",
+        heroEyebrowField: "Ciência de Dados",
+        heroEyebrowSchool: "UniCEUB",
+        heroCopy: "Transformo curiosidade em perguntas, dados em descobertas e análises em histórias que fazem sentido.",
+        downloadCv: "Baixar currículo",
+        contactMe: "Entre em contato",
+        networkBrand: "ECOSSISTEMA DE DADOS",
+        networkChip: "REDE NEURAL",
+        networkKicker: "Rede neural de dados",
+        networkTitle: "Ferramentas em conexão",
+        networkLayerTools: "Ferramentas",
+        networkLayerModels: "Modelos",
+        networkLayerInsights: "Insights",
+        networkToolMl: "Machine Learning",
+        networkToolsLabel: "Ferramentas da rede neural",
+        networkInfoTitle: "Explore a rede",
+        networkInfoIntro: "Escolha uma ferramenta para conhecer o conceito e ver uma situação hipotética.",
+        networkExampleLabel: "Exemplo hipotético",
+        networkDescPython: "Linguagem de programação versátil, usada para automatizar tarefas e trabalhar com dados.",
+        networkExamplePython: "Uma loja recebe vendas em vários arquivos; um script pode reuni-las, corrigir formatos e padronizar datas.",
+        networkDescPandas: "Biblioteca Python que facilita organizar, filtrar e transformar tabelas de dados.",
+        networkExamplePandas: "Com uma tabela de vendas, agrupar registros por mês e produto ajuda a comparar totais.",
+        networkDescExcel: "Planilha eletrônica para registrar, organizar e analisar dados com fórmulas, tabelas e gráficos.",
+        networkExampleExcel: "Uma planilha de estoque pode calcular automaticamente quantos itens precisam ser repostos.",
+        networkDescPowerBi: "Ferramenta de BI para modelar dados e criar relatórios e dashboards interativos.",
+        networkExamplePowerBi: "Um painel hipotético pode filtrar vendas por região e período para comparar resultados.",
+        networkDescMachineLearning: "Métodos que aprendem padrões a partir de dados para classificar ou estimar resultados.",
+        networkExampleMachineLearning: "Com históricos de assinaturas, um modelo pode estimar risco de cancelamento para orientar uma investigação.",
+        networkDescSql: "Linguagem para consultar e manipular dados armazenados em bancos relacionais.",
+        networkExampleSql: "Uma consulta pode localizar os pedidos feitos por uma loja em determinado período.",
+        aboutEyebrow: "Um pouco sobre mim",
+        aboutTitleStart: "Curiosidade que vira",
+        aboutTitleAccent: "conhecimento.",
+        aboutParagraph1: "Sou estudante de Ciência de Dados e Machine Learning no Centro Universitário de Brasília (UniCEUB), com formação anterior em Marketing (Digital e Data Science). Gosto de explorar como os dados podem ajudar a entender problemas e apoiar decisões.",
+        aboutParagraph2: "Nos meus projetos, trabalho com Python para preparar e analisar bases e com Power BI para construir dashboards interativos. Também participo da comunidade acadêmica no CATECH, colaborando com comunicação e iniciativas de tecnologia.",
+        aboutParagraph3: "Meu objetivo é continuar aprendendo, construir projetos com intenção e comunicar os resultados de forma clara.",
+        profileAlt: "Retrato de Leonardo Lins",
+        profileEducationLabel: "Formação",
+        profileEducation: "Ciência de Dados e Machine Learning · UniCEUB<br>2026 - 2029<br><br>Marketing (Digital e Data Science) · UniCEUB<br>2023 - 2024",
+        profileLanguagesLabel: "Idiomas",
+        profileLanguages: "Português (nativo)<br>Inglês (intermediário · B1)",
+        profileFocusLabel: "Foco",
+        profileFocus: "Análise · BI · Machine Learning",
+        softSkillsTitle: "Soft Skills",
+        softCommunicative: "Comunicativo",
+        softCollaborative: "Colaborativo",
+        softProactive: "Proativo",
+        softAdaptable: "Adaptável",
+        softResilient: "Resiliente",
+        skillsEyebrow: "Ferramentas e conhecimentos",
+        skillsTitleStart: "Meu espaço de",
+        skillsTitleAccent: "exploração.",
+        skillsIntro: "Competências que venho praticando nos estudos e projetos — e outras que continuo desenvolvendo.",
+        skillDataTitle: "Análise de dados",
+        skillBiTitle: "Visualização e BI",
+        skillWorkflowTitle: "Planilhas e versionamento",
+        skillLearningTitle: "Aprendendo",
+        tagModeling: "Modelagem",
+        projectsEyebrow: "Projetos em destaque",
+        projectsTitleStart: "Perguntas diferentes,",
+        projectsTitleAccent: "dados reais.",
+        projectsIntro: "Uma primeira olhada nos projetos que conectam preparação, análise e visualização.",
+        journeyEyebrow: "Formação e vivências",
+        journeyTitleStart: "Minha",
+        journeyTitleAccent: "trajetória",
+        journeyIntro: "Os marcos da minha formação e atuação acadêmica, do mais recente ao primeiro.",
+        journeyIdeathonDate: "Novembro de 2026",
+        journeyIdeathonTitle: "Ideathon IA no Modo Harness",
+        journeyIdeathonDescription: "Apoiei a organização do evento da TalkToMe e do CATECH, fiz a cobertura fotográfica, entrevistei participantes e encaminhei dúvidas das equipes ao mentor responsável pelo desafio.",
+        journeyCatechDate: "Desde nov. de 2026",
+        journeyCatechTitle: "Comunicação e Marketing no CATECH",
+        journeyCatechDescription: "Membro da Diretoria de Comunicação e Marketing do centro acadêmico dos cursos de tecnologia do CEUB.",
+        journeyDataScienceDate: "Desde fev. de 2026",
+        journeyDataScienceTitle: "Ciência de Dados e Machine Learning",
+        journeyDataScienceDescription: "Bacharelado · UniCEUB",
+        journeyMarketingDate: "2023–2024",
+        journeyMarketingTitle: "Marketing (Digital e Data Science)",
+        journeyMarketingDescription: "Tecnólogo · UniCEUB",
+        f1ImageAlt: "Recorte do dashboard de análise de pilotos da Fórmula 1",
+        steamImageAlt: "Dashboard de visão geral do catálogo Steam",
+        f1Title: "Fórmula 1 — análise histórica",
+        f1Description: "Dashboard interativo com temporadas de 1950 a 2024. Explora campeonatos, compara pilotos e acompanha resultados e ritmo volta a volta.",
+        f1Stat: "temporadas analisadas",
+        steamCount: "124.644",
+        steamTitle: "Steam — exploração de catálogo",
+        steamDescription: "Projeto de ETL e análise exploratória em dados de jogos, seguido por um dashboard para investigar lançamentos, preços, gêneros e avaliações.",
+        steamStat: "títulos na base analisada",
+        projectPreview: "Ver apresentação do projeto",
+        openRepository: "Abrir repositório no GitHub",
+        certificatesEyebrow: "Aprendizado contínuo",
+        certificatesTitleStart: "Estudos que viraram",
+        certificatesTitleAccent: "prática.",
+        certificatesIntro: "Certificados selecionados em dados, Python e visualização. Os PDFs estão disponíveis para consulta.",
+        certMathTitle: "Matemática para Data Science: construindo a base",
+        certMathDescription: "Fundamentos matemáticos aplicados à Ciência de Dados.",
+        certFunctionsTitle: "Python para Dados: funções, estruturas de dados e exceções",
+        certFunctionsDescription: "Prática de recursos da linguagem para organizar e tratar dados.",
+        certPythonTitle: "Python para Dados: primeiros passos",
+        certPythonDescription: "Primeiros conceitos de Python aplicados à análise de dados.",
+        certImmersionTitle: "Imersão Dados com Python II",
+        certImmersionDescription: "Participação em uma imersão prática de dados com Python.",
+        certPowerBiTitle: "Aplicação do Power BI para Aprimoramento da Gestão",
+        certPowerBiDescription: "Formação em aplicação do Power BI para gestão e análise.",
+        downloadCertificate: "Baixar certificado ↓",
+        verifyCertificate: "Verificar ↗",
+        verifyWithCode: "Validar com código ↗",
+        contactEyebrow: "Vamos nos conectar",
+        contactTitleStart: "Toda boa conversa começa",
+        contactTitleAccent: "com um oi.",
+        contactIntro: "Fale comigo sobre dados, projetos ou oportunidades de colaboração.",
+        emailMe: "E-mail",
+        validationCodeLabel: "Código de validação:",
+        footerLabel: "Portfólio de Ciência de Dados",
+        backToTop: "Voltar ao início ↑"
+      },
+      en: {
+        pageTitle: "Leonardo Lins — Data Portfolio",
+        metaDescription: "Leonardo Lins de Abreu Borges' portfolio: Data Science projects using Python and Power BI.",
+        skip: "Skip to content",
+        navLabel: "Main navigation",
+        themeLabel: "Theme",
+        themePickerLabel: "Choose color palette",
+        themeOptionsLabel: "Palette options",
+        themeTeal: "Teal and cyan",
+        themeBlue: "Royal blue and cyan",
+        themeViolet: "Violet and lavender",
+        themeEmerald: "Emerald and lime",
+        themeRed: "Red and coral",
+        navHome: "Home",
+        navAbout: "About",
+        navProjects: "Projects",
+        navSkills: "Skills",
+        navJourney: "Journey",
+        navCertificates: "Certificates",
+        navContact: "Contact",
+        heroLinksLabel: "Main links",
+        heroEyebrowField: "Data Science",
+        heroEyebrowSchool: "UniCEUB",
+        heroCopy: "I turn curiosity into questions, data into discoveries, and analysis into stories that make sense.",
+        downloadCv: "Download résumé",
+        contactMe: "Get in touch",
+        networkBrand: "DATA ECOSYSTEM",
+        networkChip: "NEURAL NETWORK",
+        networkKicker: "Neural data network",
+        networkTitle: "Tools in connection",
+        networkLayerTools: "Tools",
+        networkLayerModels: "Models",
+        networkLayerInsights: "Insights",
+        networkToolMl: "Machine Learning",
+        networkToolsLabel: "Neural network tools",
+        networkInfoTitle: "Explore the network",
+        networkInfoIntro: "Choose a tool to learn the concept and see a hypothetical scenario.",
+        networkExampleLabel: "Hypothetical example",
+        networkDescPython: "A versatile programming language used to automate tasks and work with data.",
+        networkExamplePython: "A shop receives sales in several files; a script can combine them, fix formats, and standardize dates.",
+        networkDescPandas: "A Python library that makes it easier to organize, filter, and transform data tables.",
+        networkExamplePandas: "Given a sales table, grouping records by month and product helps compare totals.",
+        networkDescExcel: "A spreadsheet tool for recording, organizing, and analyzing data with formulas, tables, and charts.",
+        networkExampleExcel: "An inventory spreadsheet can automatically calculate how many items need to be restocked.",
+        networkDescPowerBi: "A BI tool for modeling data and building interactive reports and dashboards.",
+        networkExamplePowerBi: "A hypothetical dashboard can filter sales by region and period to compare results.",
+        networkDescMachineLearning: "Methods that learn patterns from data to classify items or estimate outcomes.",
+        networkExampleMachineLearning: "Using subscription history, a model could estimate cancellation risk to guide further investigation.",
+        networkDescSql: "A language for querying and manipulating data stored in relational databases.",
+        networkExampleSql: "A query can find the orders placed by a shop during a chosen period.",
+        aboutEyebrow: "A little about me",
+        aboutTitleStart: "Curiosity becomes",
+        aboutTitleAccent: "knowledge.",
+        aboutParagraph1: "I am a Data Science and Machine Learning student at the University Center of Brasília (UniCEUB), with a previous degree in Marketing (Digital and Data Science). I enjoy exploring how data can help us understand problems and support decisions.",
+        aboutParagraph2: "In my projects, I use Python to prepare and analyze datasets and Power BI to build interactive dashboards. I also take part in the academic community at CATECH, contributing to communications and technology initiatives.",
+        aboutParagraph3: "My goal is to keep learning, build thoughtful projects, and communicate results clearly.",
+        profileAlt: "Portrait of Leonardo Lins",
+        profileEducationLabel: "Education",
+        profileEducation: "Data Science and Machine Learning · UniCEUB<br>2026 - 2029<br><br>Marketing (Digital and Data Science) · UniCEUB<br>2023 - 2024",
+        profileLanguagesLabel: "Languages",
+        profileLanguages: "Portuguese (native)<br>English (intermediate · B1)",
+        profileFocusLabel: "Focus",
+        profileFocus: "Analytics · BI · Machine Learning",
+        softSkillsTitle: "Soft Skills",
+        softCommunicative: "Communicative",
+        softCollaborative: "Collaborative",
+        softProactive: "Proactive",
+        softAdaptable: "Adaptable",
+        softResilient: "Resilient",
+        skillsEyebrow: "Tools and knowledge",
+        skillsTitleStart: "My space to",
+        skillsTitleAccent: "explore.",
+        skillsIntro: "Skills I practice in my studies and projects — and others I am still developing.",
+        skillDataTitle: "Data analysis",
+        skillBiTitle: "Visualization and BI",
+        skillWorkflowTitle: "Spreadsheets and version control",
+        skillLearningTitle: "Currently learning",
+        tagModeling: "Modeling",
+        projectsEyebrow: "Featured projects",
+        projectsTitleStart: "Different questions,",
+        projectsTitleAccent: "real data.",
+        projectsIntro: "A first look at projects connecting data preparation, analysis, and visualization.",
+        journeyEyebrow: "Education and experience",
+        journeyTitleStart: "My",
+        journeyTitleAccent: "journey",
+        journeyIntro: "Key moments in my education and academic involvement, from most recent to earliest.",
+        journeyIdeathonDate: "November 2026",
+        journeyIdeathonTitle: "AI Ideathon in Harness Mode",
+        journeyIdeathonDescription: "I supported the event organized by TalkToMe and CATECH, photographed the event, interviewed participants, and relayed teams' questions to the challenge mentor.",
+        journeyCatechDate: "Since Nov. 2026",
+        journeyCatechTitle: "Communications and Marketing at CATECH",
+        journeyCatechDescription: "Member of the Communications and Marketing Board of the academic center for CEUB technology programs.",
+        journeyDataScienceDate: "Since Feb. 2026",
+        journeyDataScienceTitle: "Data Science and Machine Learning",
+        journeyDataScienceDescription: "Bachelor's degree · UniCEUB",
+        journeyMarketingDate: "2023–2024",
+        journeyMarketingTitle: "Marketing (Digital and Data Science)",
+        journeyMarketingDescription: "Technology degree · UniCEUB",
+        f1ImageAlt: "A view of the Formula 1 driver analysis dashboard",
+        steamImageAlt: "Overview dashboard for the Steam catalog",
+        f1Title: "Formula 1 — historical analysis",
+        f1Description: "An interactive dashboard covering seasons from 1950 to 2024. Explore championships, compare drivers, and follow race results and lap-by-lap pace.",
+        f1Stat: "seasons analyzed",
+        steamCount: "124,644",
+        steamTitle: "Steam — catalog exploration",
+        steamDescription: "An ETL and exploratory analysis project on game data, followed by a dashboard to investigate releases, prices, genres, and reviews.",
+        steamStat: "titles in the analyzed dataset",
+        projectPreview: "View project overview",
+        openRepository: "Open GitHub repository",
+        certificatesEyebrow: "Continuous learning",
+        certificatesTitleStart: "Learning put into",
+        certificatesTitleAccent: "practice.",
+        certificatesIntro: "Selected certificates in data, Python, and visualization. PDF copies are available to view.",
+        certMathTitle: "Mathematics for Data Science: building the foundation",
+        certMathDescription: "Mathematical foundations applied to Data Science.",
+        certFunctionsTitle: "Python for Data: functions, data structures, and exceptions",
+        certFunctionsDescription: "Practice with Python features for organizing and working with data.",
+        certPythonTitle: "Python for Data: first steps",
+        certPythonDescription: "Introductory Python concepts applied to data analysis.",
+        certImmersionTitle: "Data Immersion with Python II",
+        certImmersionDescription: "Participation in a hands-on data immersion with Python.",
+        certPowerBiTitle: "Using Power BI to Improve Management",
+        certPowerBiDescription: "Training in applying Power BI to management and analysis.",
+        downloadCertificate: "Download certificate ↓",
+        verifyCertificate: "Verify ↗",
+        verifyWithCode: "Validate with code ↗",
+        contactEyebrow: "Let's connect",
+        contactTitleStart: "Every good conversation starts",
+        contactTitleAccent: "with hello.",
+        contactIntro: "Get in touch to talk about data, projects, or collaboration opportunities.",
+        emailMe: "Email",
+        validationCodeLabel: "Validation code:",
+        footerLabel: "Data Science Portfolio",
+        backToTop: "Back to top ↑"
+      }
+    };
+
+    const themeNames = ["teal", "blue", "violet", "emerald", "red"];
+    const themePicker = document.querySelector(".theme-picker");
+    let currentLanguage = new URLSearchParams(window.location.search).get("lang") === "en" ? "en" : "pt";
+    function updateThemeArtwork() {
+      const styles = getComputedStyle(document.documentElement);
+      const accent = styles.getPropertyValue("--accent").trim();
+      const accentLight = styles.getPropertyValue("--accent-light").trim();
+      const background = styles.getPropertyValue("--background").trim();
+      const text = styles.getPropertyValue("--text").trim();
+      const icon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none"><ellipse cx="16" cy="16" rx="13" ry="5.6" stroke="${accent}" stroke-width="1.7"/><ellipse cx="16" cy="16" rx="13" ry="5.6" stroke="${accentLight}" stroke-width="1.7" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5.6" stroke="${text}" stroke-width="1.7" transform="rotate(120 16 16)"/><circle cx="16" cy="16" r="2.5" fill="${accent}"/></svg>`;
+      const cursor = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="7" cy="7" r="2" fill="${accent}" stroke="${background}" stroke-width="1"/><ellipse cx="17" cy="17" rx="12" ry="5" stroke="${accent}" stroke-width="1.8"/><ellipse cx="17" cy="17" rx="12" ry="5" stroke="${accentLight}" stroke-width="1.8" transform="rotate(60 17 17)"/><ellipse cx="17" cy="17" rx="12" ry="5" stroke="${text}" stroke-width="1.8" transform="rotate(120 17 17)"/><circle cx="17" cy="17" r="2" fill="${accent}"/></svg>`;
+      const iconUrl = `data:image/svg+xml,${encodeURIComponent(icon)}`;
+      const cursorUrl = `data:image/svg+xml,${encodeURIComponent(cursor)}`;
+      document.querySelector('link[rel="icon"]').href = iconUrl;
+      document.documentElement.style.setProperty("--theme-cursor", `url("${cursorUrl}") 7 7, auto`);
+      const touchCursor = document.querySelector(".touch-cursor");
+      if (touchCursor) touchCursor.src = cursorUrl;
+    }
+    function syncProjectLinks() {
+      const theme = document.documentElement.dataset.theme;
+      document.querySelectorAll("[data-project-page]").forEach((link) => {
+        const params = new URLSearchParams({ lang: currentLanguage, theme });
+        link.href = `${link.dataset.projectPage}?${params.toString()}`;
+      });
+    }
+    function setTheme(theme, persist = true) {
+      if (!themeNames.includes(theme)) return;
+      document.documentElement.dataset.theme = theme;
+      if (persist) localStorage.setItem("portfolio-theme", theme);
+      updateThemeArtwork();
+      document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue("--background").trim();
+      document.querySelectorAll("[data-theme-option]").forEach((button) => {
+        button.setAttribute("aria-pressed", button.dataset.themeOption === theme ? "true" : "false");
+      });
+      syncProjectLinks();
+    }
+
+    const networkTools = {
+      python: { description: "networkDescPython", example: "networkExamplePython" },
+      pandas: { description: "networkDescPandas", example: "networkExamplePandas" },
+      excel: { description: "networkDescExcel", example: "networkExampleExcel" },
+      powerbi: { description: "networkDescPowerBi", example: "networkExamplePowerBi" },
+      machineLearning: { description: "networkDescMachineLearning", example: "networkExampleMachineLearning" },
+      sql: { description: "networkDescSql", example: "networkExampleSql" }
+    };
+
+    function selectNetworkTool(key) {
+      const tool = networkTools[key];
+      if (!tool) return;
+
+      document.querySelectorAll("[data-network-tool]").forEach((button) => {
+        button.setAttribute("aria-pressed", button.dataset.networkTool === key ? "true" : "false");
+      });
+      document.querySelectorAll("[data-network-node]").forEach((node) => {
+        node.classList.toggle("is-selected", node.dataset.networkNode === key);
+      });
+      document.querySelectorAll("[data-network-path]").forEach((path) => {
+        path.classList.toggle("is-selected", path.dataset.networkPath === key);
+      });
+
+      const selectedButton = document.querySelector(`[data-network-tool="${key}"]`);
+      const title = document.querySelector(".network-info-title");
+      const copy = document.querySelector(".network-info-copy");
+      const example = document.querySelector(".network-example");
+      const exampleCopy = document.querySelector(".network-example-copy");
+      title.removeAttribute("data-i18n");
+      title.textContent = selectedButton.textContent.trim();
+      copy.dataset.i18n = tool.description;
+      copy.textContent = translations[currentLanguage][tool.description];
+      exampleCopy.dataset.i18n = tool.example;
+      exampleCopy.textContent = translations[currentLanguage][tool.example];
+      example.hidden = false;
+    }
+
+    document.querySelectorAll("[data-network-tool]").forEach((button) => {
+      button.addEventListener("click", () => selectNetworkTool(button.dataset.networkTool));
+    });
+
+    document.querySelectorAll("[data-theme-option]").forEach((button) => {
+      button.addEventListener("click", () => {
+        setTheme(button.dataset.themeOption);
+        themePicker.open = false;
+      });
+    });
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    const requestedTheme = new URLSearchParams(window.location.search).get("theme");
+    const initialTheme = themeNames.includes(requestedTheme) ? requestedTheme : themeNames.includes(savedTheme) ? savedTheme : "teal";
+    if (themeNames.includes(requestedTheme)) localStorage.setItem("portfolio-theme", requestedTheme);
+    setTheme(initialTheme, false);
+    window.addEventListener("storage", (event) => {
+      if (event.key === "portfolio-theme" && themeNames.includes(event.newValue)) {
+        setTheme(event.newValue, false);
+      }
+    });
+
+    function setLanguage(language) {
+      currentLanguage = language;
+      document.documentElement.lang = language === "pt" ? "pt-BR" : "en";
+      document.title = translations[language].pageTitle;
+      document.getElementById("page-description").content = translations[language].metaDescription;
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        const key = element.dataset.i18n;
+        if (key === "profileLanguages" || key === "profileEducation") {
+          element.innerHTML = translations[language][key];
+        } else {
+          element.textContent = translations[language][key];
+        }
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+        const key = element.dataset.i18nAria;
+        element.setAttribute("aria-label", translations[language][key]);
+      });
+      document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+        const key = element.dataset.i18nAlt;
+        element.alt = translations[language][key];
+      });
+      document.querySelectorAll("[data-language]").forEach((button) => {
+        button.setAttribute("aria-pressed", button.dataset.language === language ? "true" : "false");
+      });
+      syncProjectLinks();
+    }
+
+    document.querySelectorAll("[data-language]").forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.language));
+    });
+
+    const touchCursor = document.querySelector(".touch-cursor");
+    let touchCursorTimeout;
+    function moveTouchCursor(event) {
+      if (event.pointerType !== "touch") return;
+      const size = 36;
+      const left = Math.max(0, Math.min(event.clientX - size / 2, window.innerWidth - size));
+      const top = event.clientY > size + 12 ? event.clientY - size - 12 : event.clientY + 16;
+      touchCursor.style.left = `${left}px`;
+      touchCursor.style.top = `${top}px`;
+      touchCursor.classList.add("is-visible");
+    }
+    window.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "touch") return;
+      window.clearTimeout(touchCursorTimeout);
+      moveTouchCursor(event);
+    }, { passive: true });
+    window.addEventListener("pointermove", moveTouchCursor, { passive: true });
+    window.addEventListener("pointerup", (event) => {
+      if (event.pointerType !== "touch") return;
+      touchCursorTimeout = window.setTimeout(() => touchCursor.classList.remove("is-visible"), 550);
+    }, { passive: true });
+    window.addEventListener("pointercancel", (event) => {
+      if (event.pointerType !== "touch") return;
+      touchCursorTimeout = window.setTimeout(() => touchCursor.classList.remove("is-visible"), 550);
+    }, { passive: true });
+
+    const navigationLinks = [...document.querySelectorAll(".nav a[href^='#']")];
+    const navigationSections = navigationLinks
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+    const stickyHeader = document.querySelector(".header");
+    function updateActiveNavigation() {
+      const marker = stickyHeader.getBoundingClientRect().bottom + Math.min(120, window.innerHeight * .22);
+      let activeSection = null;
+      for (const section of navigationSections) {
+        const bounds = section.getBoundingClientRect();
+        if (bounds.top <= marker && bounds.bottom > marker) {
+          activeSection = section;
+          break;
+        }
+      }
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        activeSection = navigationSections[navigationSections.length - 1];
+      }
+      navigationLinks.forEach((link) => {
+        if (activeSection && link.hash === `#${activeSection.id}`) {
+          link.setAttribute("aria-current", "location");
+        } else {
+          link.removeAttribute("aria-current");
+        }
+      });
+    }
+    let activeNavigationFrame = 0;
+    function scheduleActiveNavigation() {
+      if (activeNavigationFrame) return;
+      activeNavigationFrame = window.requestAnimationFrame(() => {
+        activeNavigationFrame = 0;
+        updateActiveNavigation();
+      });
+    }
+    window.addEventListener("scroll", scheduleActiveNavigation, { passive: true });
+    window.addEventListener("resize", scheduleActiveNavigation, { passive: true });
+
+    setLanguage(currentLanguage);
+    updateActiveNavigation();
+  </script>
+</body>
+</html>
